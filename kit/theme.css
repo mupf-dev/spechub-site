@@ -1,0 +1,30 @@
+/* SPDX-FileCopyrightText: 2026 site-kit contributors
+   SPDX-License-Identifier: AGPL-3.0-or-later
+   Akzent SpecHub: Oliv/Limette, nüchtern-technisch; Farbton (~78°) liegt ≥ 30° neben allen anderen Projektfamilien.
+   Prüfen: python3 tools/contrast.py */
+:root {
+  --accent: #556b0b;
+  --accent-hover: #435508;
+  --on-accent: #ffffff;
+  --accent-text: #4c600a;
+  --accent-soft: #eef4d8;
+  --accent-soft-fg: #3f4f08;
+  --focus: #556b0b;
+  --h-accent: #b8d94a;
+  --h-accent-text: #cfe77d;
+  --h-on-accent: #1d2504;
+  --h-soft: #1f260b;
+  --h-soft-fg: #d6ec8e;
+  --h-glow: 184 217 74;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #b8d94a;
+    --accent-hover: #cfe77d;
+    --on-accent: #1d2504;
+    --accent-text: #cfe77d;
+    --accent-soft: #1f260b;
+    --accent-soft-fg: #d6ec8e;
+    --focus: #cfe77d;
+  }
+}

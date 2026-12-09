@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · SpecHub</title>
+<meta name="description" content="Status and phases of SpecHub – phase 0 (specification, decisions, plan) is done, phase 1 is in progress, phases 2 to 6 are planned.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpecHub">
+<meta property="og:title" content="Roadmap · SpecHub">
+<meta property="og:description" content="Status and phases of SpecHub – phase 0 (specification, decisions, plan) is done, phase 1 is in progress, phases 2 to 6 are planned.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/roadmap.html">
+<link rel="alternate" hreflang="de" href="../roadmap.html">
+<link rel="alternate" hreflang="en" href="../en/roadmap.html">
+<link rel="alternate" hreflang="x-default" href="../roadmap.html">
+<link rel="stylesheet" href="../assets/style.css?v=3273f3030e">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="SpecHub (Spec-Driven Development) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">SpecHub</span><span class="brand-sub">Spec-Driven Development · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/agents.html">For agents</a></li><li><a href="../en/roadmap.html" aria-current="page">Roadmap</a></li><li><a href="../en/docs/index.html">Concepts</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../roadmap.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Spec-Driven Development</p><h1>Roadmap</h1><p class="lead">Status and phases of SpecHub – phase 0 (specification, decisions, plan) is done, phase 1 is in progress, phases 2 to 6 are planned.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#phase-0">Phase 0 – specification, decisions, plan</a></li><li><a href="#phase-1">Phase 1 – skeleton, data model, sign-in, specs</a></li><li><a href="#phase-2">Phase 2 – decisions, links, traceability, search</a></li><li><a href="#phase-3">Phase 3 – review and approval, questions, audit log</a></li><li><a href="#phase-4">Phase 4 – plans, tasks, stale marking, coverage</a></li><li><a href="#phase-5">Phase 5 – agents, REST API, OpenAPI, MCP, context bundle</a></li><li><a href="#phase-6">Phase 6 – webhooks, operations, sample data, hardening</a></li><li><a href="#acceptance">Acceptance</a></li></ol></nav><div class="content"><article class="doc"><p>SpecHub is built <strong>in phases</strong>. Each phase is meant to run and be tested before the next one starts. The project works spec-driven itself: specification, decisions and plan live in the <a href="https://github.com/mupf-dev/spechub" rel="noopener">repository</a> and will finally be imported into SpecHub as sample data.</p>
+<blockquote><p><strong>Status:</strong> December 2026. There is <strong>no usable release yet</strong>. No dates are given on purpose.</p></blockquote>
+<ol class="rm-phases" aria-label="Phases of SpecHub" style="counter-reset: rmp -1">
+<li class="done"><span class="n">Phase</span><strong>Spec, decisions, plan</strong><span class="status-ok">Done</span><p>Specification with 27 requirements, 16 ADRs, plan with tasks per requirement.</p></li>
+<li class="run"><span class="n">Phase</span><strong>Skeleton and specs</strong><span class="status-run">In progress</span><p>Data model, sign-in, projects, specs with revisions, Markdown export/import.</p></li>
+<li><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-plan">Planned</span><p>ADRs, links, search, external references.</p></li>
+<li><span class="n">Phase</span><strong>Review and audit</strong><span class="status-plan">Planned</span><p>Review and approval, open questions, audit log.</p></li>
+<li><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-plan">Planned</span><p>Tasks, stale marking, coverage view.</p></li>
+<li><span class="n">Phase</span><strong>Agent access</strong><span class="status-plan">Planned</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
+<li><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-plan">Planned</span><p>Webhooks, operations docs, sample data, hardening, acceptance test.</p></li>
+</ol>
+<h2 id="phase-0">Phase 0 – specification, decisions, plan<a class="anchor" href="#phase-0" aria-label="Link to this section">#</a></h2>
+<p>&lt;span class="status-ok"&gt;Done&lt;/span&gt;</p>
+<ul><li>The specification <strong>SPEC-1</strong> derives goals, non-goals, 27 requirements with acceptance criteria and constraints from the product brief – in the same Markdown format SpecHub will later export.</li><li><strong>16 architecture decisions</strong> (ADR-1 to ADR-16) record open technical questions and assumptions; an overview is on <a href="docs/architecture.html">Architecture decisions</a>.</li><li>The <strong>plan</strong> assigns tasks to each phase, each referencing requirement IDs.</li></ul>
+<h2 id="phase-1">Phase 1 – skeleton, data model, sign-in, specs<a class="anchor" href="#phase-1" aria-label="Link to this section">#</a></h2>
+<p>&lt;span class="status-run"&gt;In progress&lt;/span&gt;</p>
+<ul><li>Repository skeleton, configuration via environment variables, JSON logs, health and readiness endpoints</li><li>Database schema with versioned migrations</li><li>Actor model, permission matrix and a uniform error model</li><li>OIDC sign-in, sessions, a guarded development login</li><li>Projects with members and roles</li><li>Specs with drafts, revisions, statuses and stable IDs; diff between revisions</li><li>Markdown format for specs and ADRs with round-trip tests, export and import</li><li>First web UI: sign-in, projects, spec list and detail, editor with preview, diff view</li><li>Audit entries for all writes of this phase</li></ul>
+<h2 id="phase-2">Phase 2 – decisions, links, traceability, search<a class="anchor" href="#phase-2" aria-label="Link to this section">#</a></h2>
+<p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
+<p>ADR life cycle with options, superseding and origin; links between decisions, specs and requirements in both directions; ADR export and import; full-text search; external references on specs.</p>
+<h2 id="phase-3">Phase 3 – review and approval, questions, audit log<a class="anchor" href="#phase-3" aria-label="Link to this section">#</a></h2>
+<p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
+<p>Review requests with named reviewers, anchored comments, per-project approval rules, the approval gate (open comments, blocking questions, author rule, humans only), questions that can become an ADR draft or change proposal, and the audit view with filters, export and hash-chain verification.</p>
+<h2 id="phase-4">Phase 4 – plans, tasks, stale marking, coverage<a class="anchor" href="#phase-4" aria-label="Link to this section">#</a></h2>
+<p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
+<p>Plans bound to approved revisions, tasks with links, dependencies (with cycle check), assignees and evidence; stale marking on a new approval including a flow to rebase onto the new revision; coverage view.</p>
+<h2 id="phase-5">Phase 5 – agents, REST API, OpenAPI, MCP, context bundle<a class="anchor" href="#phase-5" aria-label="Link to this section">#</a></h2>
+<p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
+<p>Agent identities with tokens and scopes, a complete REST API with OpenAPI, the MCP server with all tools and helpful error messages, and the context bundle in service, REST, MCP and UI. Details: <a href="agents.html">For agents</a>.</p>
+<h2 id="phase-6">Phase 6 – webhooks, operations, sample data, hardening<a class="anchor" href="#phase-6" aria-label="Link to this section">#</a></h2>
+<p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
+<p>Signed webhooks with retry and delivery log, adapter interface, operations documentation (configuration, OIDC with Entra ID, backup, roles), import of SpecHub's own spec and ADRs as sample data, hardening (rate limits, security headers, log redaction, dependency audit) and an automated acceptance test on a fresh installation.</p>
+<h2 id="acceptance">Acceptance<a class="anchor" href="#acceptance" aria-label="Link to this section">#</a></h2>
+<p>SpecHub is done when a nine-step flow runs on a fresh installation with <code>docker compose up</code>: create a spec and submit it for review, comment and approve (not by the author), a plan with a coverage gap, an agent works on a task via MCP, the agent's approval attempt is refused, a human accepts the decision, a new revision marks the affected task stale, the audit log shows every step with the right actor, and export plus import yield identical content.</p></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>SpecHub</strong> (Spec-Driven Development) – Self-hosted hub for spec-driven development: approved specs, decisions and tasks for humans and AI agents – in development. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under FSL-1.1-ALv2. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/spechub" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

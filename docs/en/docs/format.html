@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown exchange format · SpecHub</title>
+<meta name="description" content="Specs and decisions as Markdown files with YAML front matter – fixed sections, lossless export and import.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpecHub">
+<meta property="og:title" content="Markdown exchange format · SpecHub">
+<meta property="og:description" content="Specs and decisions as Markdown files with YAML front matter – fixed sections, lossless export and import.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/format.html">
+<link rel="alternate" hreflang="de" href="../../doku/format.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/format.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/format.html">
+<link rel="stylesheet" href="../../assets/style.css?v=3273f3030e">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="SpecHub (Spec-Driven Development) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">SpecHub</span><span class="brand-sub">Spec-Driven Development · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/agents.html">For agents</a></li><li><a href="../../en/roadmap.html">Roadmap</a></li><li><a href="../../en/docs/index.html" aria-current="page">Concepts</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/format.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Markdown exchange format</span></li></ol></nav><p class="eyebrow">Concepts</p><h1>Markdown exchange format</h1><p class="lead">Specs and decisions as Markdown files with YAML front matter – fixed sections, lossless export and import.</p><p class="meta">Adapted from: SPEC-1, ADR-1</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#principle">Principle</a></li><li><a href="#spec">Spec</a></li><li><a href="#decision-adr">Decision (ADR)</a></li><li><a href="#round-trip">Round trip</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p>Concept – planned, not yet implemented. SpecHub's own specification is already written in this format.</p></blockquote>
+<h2 id="principle">Principle<a class="anchor" href="#principle" aria-label="Link to this section">#</a></h2>
+<p>All free text is Markdown. Every spec and every decision can be exported as a file with YAML front matter and imported again <strong>without loss</strong>. The format is deliberately strict – fixed headings instead of free structure – so that import stays unambiguous and a later Git sync becomes possible.</p>
+<h2 id="spec">Spec<a class="anchor" href="#spec" aria-label="Link to this section">#</a></h2>
+<p>Front matter: <code>id</code>, <code>title</code>, <code>revision</code>, <code>status</code>, <code>owner</code>, <code>tags</code>, <code>based_on</code>, <code>approved_at</code>, <code>approved_by</code>.</p>
+<p>Sections in fixed order with canonical English headings: <code>Context and Problem</code>, <code>Goals</code>, <code>Non-Goals</code>, <code>Requirements</code>, <code>Constraints</code>, <code>Open Questions</code>. Acceptance criteria sit under their requirement inside <code>Requirements</code>; the UI still shows them as their own section.</p>
+<pre><span class="code-lang">text</span><code class="lang-text">---
+id: SPEC-12
+title: Example
+revision: 2
+status: Approved
+---
+
+## Requirements
+
+### REQ-12.1 [Must]
+
+Requirement text.
+
+#### AC-12.1.1
+
+Given … when … then …</code></pre>
+<h2 id="decision-adr">Decision (ADR)<a class="anchor" href="#decision-adr" aria-label="Link to this section">#</a></h2>
+<p>Front matter: <code>id</code>, <code>title</code>, <code>status</code>, <code>scope</code>, <code>specs</code>, <code>requirements</code>, <code>decider</code>, <code>date</code>, <code>origin</code>, <code>supersedes</code>, <code>superseded_by</code>.</p>
+<p>Sections: <code>Context</code>, <code>Options</code> (each option under its own heading with an optional description and lists of pros and cons), <code>Decision</code>, <code>Consequences</code>.</p>
+<h2 id="round-trip">Round trip<a class="anchor" href="#round-trip" aria-label="Link to this section">#</a></h2>
+<p>Export, import into an empty project and export again are meant to yield identical content. This is part of the acceptance test: if SpecHub's own specification and ADRs cannot be imported without loss, that counts as a bug in the tool.</p></article><nav class="pager" aria-label="More pages"><a rel="prev" href="approval.html"><span aria-hidden="true">←</span> Permissions, approval and audit</a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>SpecHub</strong> (Spec-Driven Development) – Self-hosted hub for spec-driven development: approved specs, decisions and tasks for humans and AI agents – in development. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under FSL-1.1-ALv2. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/spechub" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

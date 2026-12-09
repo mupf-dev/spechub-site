@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For agents · SpecHub</title>
+<meta name="description" content="How AI agents are meant to work with SpecHub – separate identities with tokens, scopes read and propose, REST API, an MCP server with workflow tools and the context bundle. Planned for phase 5.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpecHub">
+<meta property="og:title" content="For agents · SpecHub">
+<meta property="og:description" content="How AI agents are meant to work with SpecHub – separate identities with tokens, scopes read and propose, REST API, an MCP server with workflow tools and the context bundle. Planned for phase 5.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/agents.html">
+<link rel="alternate" hreflang="de" href="../agenten.html">
+<link rel="alternate" hreflang="en" href="../en/agents.html">
+<link rel="alternate" hreflang="x-default" href="../agenten.html">
+<link rel="stylesheet" href="../assets/style.css?v=3273f3030e">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="SpecHub (Spec-Driven Development) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">SpecHub</span><span class="brand-sub">Spec-Driven Development · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/agents.html" aria-current="page">For agents</a></li><li><a href="../en/roadmap.html">Roadmap</a></li><li><a href="../en/docs/index.html">Concepts</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../agenten.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Spec-Driven Development</p><h1>For agents</h1><p class="lead">How AI agents are meant to work with SpecHub – separate identities with tokens, scopes read and propose, REST API, an MCP server with workflow tools and the context bundle. Planned for phase 5.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#principle">Principle: agents propose, humans approve</a></li><li><a href="#identities">Identities, tokens and scopes</a></li><li><a href="#mcp">MCP server</a></li><li><a href="#context-bundle">The context bundle</a></li><li><a href="#rest">REST API</a></li><li><a href="#flow">A typical agent flow</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p><strong>Status:</strong> December 2026. Agent access is planned for <strong>phase 5</strong> and <strong>not yet available</strong>. This page describes the concept from the specification.</p></blockquote>
+<h2 id="principle">Principle: agents propose, humans approve<a class="anchor" href="#principle" aria-label="Link to this section">#</a></h2>
+<p>In SpecHub, agents are full participants – with clear limits. They may read, work on tasks, propose decisions and spec changes and ask questions. <strong>Approvals</strong> – approving a spec revision, accepting a decision – can only be given by a human. The service layer checks this on every call, whether it comes via web UI, REST or MCP.</p>
+<h2 id="identities">Identities, tokens and scopes<a class="anchor" href="#identities" aria-label="Link to this section">#</a></h2>
+<ul><li>Agents are <strong>separate identities</strong> with API tokens, not disguised user accounts.</li><li>Per project, one of two scopes:</li></ul>
+<div class="table-wrap"><table><thead><tr><th scope="col">Scope</th><th scope="col">May</th></tr></thead><tbody><tr><td><code>read</code></td><td>read, search, fetch context bundles</td></tr><tr><td><code>propose</code></td><td>additionally claim and update tasks, attach evidence, propose decisions and spec changes, ask questions, edit own drafts, request reviews</td></tr></tbody></table></div>
+<ul><li>There is no scope with approval rights – not even as a configuration option.</li><li>Tokens are stored hashed only, have a mandatory expiry and can be revoked individually.</li><li>The audit log records for every action which agent acted with which token.</li></ul>
+<h2 id="mcp">MCP server<a class="anchor" href="#mcp" aria-label="Link to this section">#</a></h2>
+<p>A remote MCP server over <strong>Streamable HTTP</strong>, authenticated with the same agent token as the REST API. The tools are shaped around workflows rather than mirroring REST endpoints one to one. Planned minimum set:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>list_projects</code></td><td>list projects the token can access</td></tr><tr><td><code>search</code></td><td>full-text search across specs, decisions and tasks</td></tr><tr><td><code>get_spec</code></td><td>read a spec – by default the latest <strong>approved</strong> revision; drafts only on explicit request and clearly marked as not approved</td></tr><tr><td><code>list_decisions</code>, <code>get_decision</code></td><td>list and read decisions (ADRs)</td></tr><tr><td><code>get_context_bundle</code></td><td>the context bundle for a task or spec (see below)</td></tr><tr><td><code>list_tasks</code>, <code>claim_task</code></td><td>find and claim tasks</td></tr><tr><td><code>update_task</code>, <code>add_task_evidence</code></td><td>maintain status and notes, attach evidence (PR, commit, test run)</td></tr><tr><td><code>propose_decision</code></td><td>create an ADR in status <code>Proposed</code></td></tr><tr><td><code>propose_spec_change</code></td><td>create a change proposal or draft revision – never changes an approved revision</td></tr><tr><td><code>ask_question</code>, <code>list_open_questions</code></td><td>ask questions, optionally blocking, and list open ones</td></tr></tbody></table></div>
+<p>Every tool description explains <strong>when</strong> to use the tool and <strong>what it does not do</strong>. Error messages tell the agent what to do instead, for example:</p>
+<pre><span class="code-lang">text</span><code class="lang-text">HUMAN_APPROVAL_REQUIRED – approval requires a human.
+Hint: request a review instead.</code></pre>
+<h2 id="context-bundle">The context bundle<a class="anchor" href="#context-bundle" aria-label="Link to this section">#</a></h2>
+<p><code>get_context_bundle</code> is the most important tool. For a task or a spec it returns <strong>a single Markdown document</strong> that an agent can use as its working basis without further calls:</p>
+<ol><li><strong>Header</strong> with spec ID, revision, approval date – and a clear warning if the task is marked stale.</li><li><strong>The task</strong> with its linked requirements and acceptance criteria verbatim.</li><li><strong>Relevant sections</strong> of the approved revision: context, non-goals, constraints.</li><li><strong>All accepted decisions</strong> related to these requirements, plus all project-wide decisions.</li><li><strong>Answered questions</strong> related to them.</li></ol>
+<p>Schematically:</p>
+<pre><span class="code-lang">text</span><code class="lang-text"># Context: SPEC-12 revision 2 (approved 2026-…) · task T-4
+&gt; Warning: task is stale – REQ-12.2 changed in revision 2.
+
+## Task T-4: …
+### REQ-12.2 [Must] …
+#### AC-12.2.1 Given … When … Then …
+
+## Context and Problem · Non-Goals · Constraints
+…
+## Decisions: ADR-3 (project-wide), ADR-7 (REQ-12.2)
+…
+## Answered questions
+…</code></pre>
+<p>The same bundle is available in the web UI as <strong>“Copy context for agents”</strong> and via the REST API, so humans and agents see exactly the same working basis.</p>
+<h2 id="rest">REST API<a class="anchor" href="#rest" aria-label="Link to this section">#</a></h2>
+<ul><li>Versioned under <code>/api/v1</code>, covering the full functionality of the UI.</li><li>OpenAPI description generated from code, served at a fixed URL.</li><li>Uniform error format (RFC 9457 problem details with a stable <code>code</code> and a <code>hint</code>), cursor pagination, optimistic locking via ETag and <code>If-Match</code>.</li><li>Readable keys in URLs, for example <code>/api/v1/projects/SPECHUB/specs/SPEC-1</code>.</li></ul>
+<h2 id="flow">A typical agent flow<a class="anchor" href="#flow" aria-label="Link to this section">#</a></h2>
+<p>From the planned acceptance test:</p>
+<ol><li>The agent connects via MCP with a <code>propose</code> token.</li><li>It fetches the context bundle for a task and claims it.</li><li>It proposes a decision, asks a question and attaches evidence.</li><li>It sets the task to <code>In Review</code>.</li><li>If it tries to approve the spec or accept the decision, MCP and REST refuse – with a message naming the right way.</li><li>A human accepts the decision; from then on it appears in the context bundle.</li></ol></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>SpecHub</strong> (Spec-Driven Development) – Self-hosted hub for spec-driven development: approved specs, decisions and tasks for humans and AI agents – in development. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under FSL-1.1-ALv2. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/spechub" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

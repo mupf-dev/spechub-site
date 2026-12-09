@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data model and revisions · SpecHub</title>
+<meta name="description" content="How SpecHub versions specs, requirements and criteria with stable IDs – immutable revisions, parallel drafts, diff and stale marking.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpecHub">
+<meta property="og:title" content="Data model and revisions · SpecHub">
+<meta property="og:description" content="How SpecHub versions specs, requirements and criteria with stable IDs – immutable revisions, parallel drafts, diff and stale marking.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/model.html">
+<link rel="alternate" hreflang="de" href="../../doku/modell.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/model.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/modell.html">
+<link rel="stylesheet" href="../../assets/style.css?v=3273f3030e">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="SpecHub (Spec-Driven Development) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">SpecHub</span><span class="brand-sub">Spec-Driven Development · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/agents.html">For agents</a></li><li><a href="../../en/roadmap.html">Roadmap</a></li><li><a href="../../en/docs/index.html" aria-current="page">Concepts</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/modell.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Data model and revisions</span></li></ol></nav><p class="eyebrow">Concepts</p><h1>Data model and revisions</h1><p class="lead">How SpecHub versions specs, requirements and criteria with stable IDs – immutable revisions, parallel drafts, diff and stale marking.</p><p class="meta">Adapted from: SPEC-1, ADR-7, ADR-10, ADR-15</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#structure">Structure</a></li><li><a href="#stable-ids">Stable IDs</a></li><li><a href="#revisions">Revisions</a></li><li><a href="#diff">Diff</a></li><li><a href="#stale-marking">Stale marking</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p>Concept – planned, not yet implemented.</p></blockquote>
+<h2 id="structure">Structure<a class="anchor" href="#structure" aria-label="Link to this section">#</a></h2>
+<p><strong>Workspace → project → specs, decisions, plans.</strong> A project has a short key that is unique within the workspace (for example <code>SPECHUB</code>). The data model supports several workspaces; UI and API initially work with one default workspace per installation (assumption, ADR-10).</p>
+<h2 id="stable-ids">Stable IDs<a class="anchor" href="#stable-ids" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Object</th><th scope="col">Format</th><th scope="col">Rule</th></tr></thead><tbody><tr><td>Spec</td><td><code>SPEC-&lt;n&gt;</code></td><td>sequential per project, never reused – not even after archiving</td></tr><tr><td>Requirement</td><td><code>REQ-&lt;spec&gt;.&lt;n&gt;</code></td><td>stays the same across revisions even when the text changes</td></tr><tr><td>Acceptance criterion</td><td><code>AC-&lt;spec&gt;.&lt;req&gt;.&lt;n&gt;</code></td><td>belongs to exactly one requirement</td></tr><tr><td>Decision</td><td><code>ADR-&lt;n&gt;</code></td><td>sequential per project</td></tr></tbody></table></div>
+<p>Numbers come from per-spec counters and are never reused, also not across parallel drafts. Example: revision 2 deletes <code>REQ-12.3</code> and adds a requirement – the new one is <code>REQ-12.4</code>.</p>
+<h2 id="revisions">Revisions<a class="anchor" href="#revisions" aria-label="Link to this section">#</a></h2>
+<ul><li>A revision is a <strong>full snapshot</strong>: sections plus all requirements and criteria. Identity across revisions is the ID, not the database row.</li><li>Only revisions in status <code>Draft</code> are editable. <code>In Review</code> is frozen; withdrawing returns it to <code>Draft</code> and invalidates approvals already given.</li><li>When revision N is approved, the previously approved revision becomes <code>Superseded</code> in the same transaction. Other open drafts keep their status and are flagged “base outdated”; only a draft based on the latest approval can be approved.</li></ul>
+<h2 id="diff">Diff<a class="anchor" href="#diff" aria-label="Link to this section">#</a></h2>
+<p>Between any two revisions SpecHub shows what was added, removed, changed or left unchanged – per section and per requirement and criterion. It compares normalised text and priority per ID.</p>
+<h2 id="stale-marking">Stale marking<a class="anchor" href="#stale-marking" aria-label="Link to this section">#</a></h2>
+<p>When a new revision is approved (assumption, ADR-15):</p>
+<ul><li>Every plan bound to an earlier revision of the spec is marked stale.</li><li>A task is stale if a linked requirement or criterion changed (text or priority) or was removed. The changes are stored and shown.</li><li>A human or a <code>propose</code> agent rebases the task onto the new revision; removed IDs must be unlinked. Done tasks also become stale; their evidence is kept.</li></ul></article><nav class="pager" aria-label="More pages"><span></span><a rel="next" href="approval.html">Permissions, approval and audit <span aria-hidden="true">→</span></a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>SpecHub</strong> (Spec-Driven Development) – Self-hosted hub for spec-driven development: approved specs, decisions and tasks for humans and AI agents – in development. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under FSL-1.1-ALv2. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/spechub" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

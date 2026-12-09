@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features · SpecHub</title>
+<meta name="description" content="What SpecHub is meant to do – specs with revisions, requirements with stable IDs, decisions, plans and tasks, review and approval, audit log, traceability and Markdown exchange. All planned, not yet available.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpecHub">
+<meta property="og:title" content="Features · SpecHub">
+<meta property="og:description" content="What SpecHub is meant to do – specs with revisions, requirements with stable IDs, decisions, plans and tasks, review and approval, audit log, traceability and Markdown exchange. All planned, not yet available.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/features.html">
+<link rel="alternate" hreflang="de" href="../funktionen.html">
+<link rel="alternate" hreflang="en" href="../en/features.html">
+<link rel="alternate" hreflang="x-default" href="../funktionen.html">
+<link rel="stylesheet" href="../assets/style.css?v=3273f3030e">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="SpecHub (Spec-Driven Development) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">SpecHub</span><span class="brand-sub">Spec-Driven Development · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html" aria-current="page">Features</a></li><li><a href="../en/agents.html">For agents</a></li><li><a href="../en/roadmap.html">Roadmap</a></li><li><a href="../en/docs/index.html">Concepts</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../funktionen.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Spec-Driven Development</p><h1>Features</h1><p class="lead">What SpecHub is meant to do – specs with revisions, requirements with stable IDs, decisions, plans and tasks, review and approval, audit log, traceability and Markdown exchange. All planned, not yet available.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#specs">Specs with immutable revisions</a></li><li><a href="#requirements">Requirements and acceptance criteria</a></li><li><a href="#decisions">Decisions (ADRs)</a></li><li><a href="#traceability">Traceability and search</a></li><li><a href="#review">Review, approval and open questions</a></li><li><a href="#audit">Audit log</a></li><li><a href="#plans">Plans, tasks and coverage</a></li><li><a href="#agents">Agent access</a></li><li><a href="#markdown">Markdown export and import</a></li><li><a href="#operations">Integrations and operations</a></li><li><a href="#non-goals">Deliberately out of scope</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p><strong>Status:</strong> December 2026. Every feature on this page is <strong>planned</strong> and described in the specification, but <strong>not yet available</strong>. The <a href="roadmap.html">roadmap</a> shows in which phase it is built.</p></blockquote>
+<p>SpecHub organises content as <strong>workspace → project → specs, decisions and plans</strong>. Every project has a short key, and all objects get stable, readable IDs that are never reused.</p>
+<h2 id="specs">Specs with immutable revisions<a class="anchor" href="#specs" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 1.</em></p>
+<ul><li>Stable per-project ID (<code>SPEC-12</code>), title, owner, tags.</li><li>Fixed sections: context and problem, goals, non-goals, requirements, acceptance criteria, constraints (technical, regulatory), open questions.</li><li>Numbered revisions with statuses <code>Draft</code> → <code>In Review</code> → <code>Approved</code> → <code>Superseded</code>, plus <code>Rejected</code>; the spec itself can be <code>Archived</code>.</li><li>An approved revision is never modified. Any attempt to change it – via UI, REST or MCP – is rejected with a hint on how to create a new revision.</li><li>Diff between any two revisions at the level of sections and of individual requirements and criteria.</li></ul>
+<h2 id="requirements">Requirements and acceptance criteria<a class="anchor" href="#requirements" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 1.</em></p>
+<ul><li>Requirements are objects of their own with a stable ID (<code>REQ-12.3</code>), priority Must/Should/Could and Markdown text. The ID stays the same across revisions even when the text changes.</li><li>Acceptance criteria (<code>AC-12.3.1</code>) belong to exactly one requirement. Given/When/Then is recommended but not enforced – the UI only shows a hint.</li></ul>
+<h2 id="decisions">Decisions (ADRs)<a class="anchor" href="#decisions" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 2.</em></p>
+<ul><li>Sequential number per project (<code>ADR-7</code>), status <code>Proposed</code> → <code>Accepted</code> | <code>Rejected</code>, later <code>Superseded</code> with a link to the superseding decision.</li><li>Fields: context, considered options with pros and cons, decision, consequences, decider, date.</li><li>Linked to specs and individual requirements, project-wide or spec-specific.</li><li>Origin is recorded: proposed by a human or an agent; for agents including the task in which the decision arose.</li></ul>
+<h2 id="traceability">Traceability and search<a class="anchor" href="#traceability" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 2.</em></p>
+<ul><li>Requirement → acceptance criterion → task → evidence, and decision ↔ requirement, in both directions.</li><li>Full-text search across specs, decisions and tasks using PostgreSQL built-in features.</li><li>External references (system, type, URL, external ID) on specs and tasks to prepare later integrations.</li></ul>
+<h2 id="review">Review, approval and open questions<a class="anchor" href="#review" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 3.</em></p>
+<ul><li>Review request on a revision with named reviewers.</li><li>Comments anchored at a section, a requirement or a criterion; can be answered and resolved.</li><li>Configurable per project: number of required approvals and whether the author may approve. Default: one approval, not by the author.</li><li>Approval only with no unresolved comments and no open <strong>blocking</strong> questions – and only by humans with the Maintainer or Admin role.</li><li>Open questions from humans and agents on specs or tasks; an answer can be turned into an ADR draft or a spec change proposal with one action.</li></ul>
+<h2 id="audit">Audit log<a class="anchor" href="#audit" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 3 (foundation from phase 1).</em></p>
+<ul><li>Immutable record of every write: who (human or agent, for agents which token), what, when, before and after.</li><li>Viewable per object in the UI, filterable per project and exportable as CSV or JSON.</li><li>Append-only in the database, with a hash chain so tampering becomes detectable.</li></ul>
+<h2 id="plans">Plans, tasks and coverage<a class="anchor" href="#plans" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 4.</em></p>
+<ul><li>A plan belongs to exactly one approved revision: a short implementation approach plus tasks.</li><li>Tasks with linked requirements and criteria, dependencies, status (<code>Todo</code>, <code>In Progress</code>, <code>Blocked</code>, <code>In Review</code>, <code>Done</code>), assignee (human or agent), evidence (PR, commit, test run, other) and notes.</li><li><strong>Stale marking:</strong> when a new revision is approved, SpecHub marks the plan and every task whose requirements changed, and shows what changed.</li><li><strong>Coverage view:</strong> which requirements and criteria have no task yet, which are done and backed by evidence?</li></ul>
+<h2 id="agents">Agent access<a class="anchor" href="#agents" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 5.</em> Separate agent identities with tokens, a REST API with OpenAPI and an MCP server with the context bundle – described in detail on <a href="agents.html">For agents</a>.</p>
+<h2 id="markdown">Markdown export and import<a class="anchor" href="#markdown" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 1 (specs) and phase 2 (decisions).</em></p>
+<p>Every spec and every decision can be exported as a Markdown file with YAML front matter and imported again without loss. The format is described on the concept page <a href="docs/format.html">Markdown exchange format</a>.</p>
+<h2 id="operations">Integrations and operations<a class="anchor" href="#operations" aria-label="Link to this section">#</a></h2>
+<p><em>Planned for phase 6.</em></p>
+<ul><li><strong>No</strong> integrations with external systems in the first version. Azure DevOps, GitHub and Jira are meant to follow.</li><li>Prepared: signed outgoing webhooks for events (spec approved, decision accepted, task status changed) and a clearly separated adapter interface – without half-finished adapters.</li><li>Runs as containers: <code>docker compose up</code> is meant to start app, MCP server and database with sample data. Configuration via environment variables only, health and readiness endpoints, structured JSON logs without spec content or tokens.</li></ul>
+<h2 id="non-goals">Deliberately out of scope<a class="anchor" href="#non-goals" aria-label="Link to this section">#</a></h2>
+<ul><li>No agent scope with approval rights – not later either.</li><li>No Git sync and no external integrations in the first version.</li><li>No real-time collaborative editing of the same draft.</li><li>No hosted multi-tenant SaaS operation.</li></ul></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>SpecHub</strong> (Spec-Driven Development) – Self-hosted hub for spec-driven development: approved specs, decisions and tasks for humans and AI agents – in development. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under FSL-1.1-ALv2. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/spechub" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

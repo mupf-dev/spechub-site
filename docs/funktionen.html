@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funktionen · SpecHub</title>
+<meta name="description" content="Was SpecHub können soll – Specs mit Revisionen, Anforderungen mit stabilen IDs, Entscheidungen, Pläne und Tasks, Review und Freigabe, Audit-Log, Rückverfolgbarkeit und Markdown-Austausch. Alles geplant, noch nicht verfügbar.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpecHub">
+<meta property="og:title" content="Funktionen · SpecHub">
+<meta property="og:description" content="Was SpecHub können soll – Specs mit Revisionen, Anforderungen mit stabilen IDs, Entscheidungen, Pläne und Tasks, Review und Freigabe, Audit-Log, Rückverfolgbarkeit und Markdown-Austausch. Alles geplant, noch nicht verfügbar.">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="funktionen.html">
+<link rel="alternate" hreflang="de" href="funktionen.html">
+<link rel="alternate" hreflang="en" href="en/features.html">
+<link rel="alternate" hreflang="x-default" href="funktionen.html">
+<link rel="stylesheet" href="assets/style.css?v=3273f3030e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="SpecHub (Spec-Driven Development) – Startseite">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">SpecHub</span><span class="brand-sub">Spec-Driven Development · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Hauptnavigation"><ul><li><a href="index.html">Start</a></li><li><a href="funktionen.html" aria-current="page">Funktionen</a></li><li><a href="agenten.html">Für Agenten</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="doku/index.html">Konzepte</a></li><li><a href="mitmachen.html">Mitmachen</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="suche.html" method="get">
+        <label for="q" class="sr-only">Suche</label>
+        <input id="q" name="q" type="search" placeholder="Suchen …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="en/features.html" hreflang="en" lang="en" aria-label="English version of this page"><span aria-hidden="true">EN</span><span class="lang-long" aria-hidden="true">English</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Spec-Driven Development</p><h1>Funktionen</h1><p class="lead">Was SpecHub können soll – Specs mit Revisionen, Anforderungen mit stabilen IDs, Entscheidungen, Pläne und Tasks, Review und Freigabe, Audit-Log, Rückverfolgbarkeit und Markdown-Austausch. Alles geplant, noch nicht verfügbar.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#specs">Specs mit unveränderlichen Revisionen</a></li><li><a href="#anforderungen">Anforderungen und Akzeptanzkriterien</a></li><li><a href="#entscheidungen">Entscheidungen (ADRs)</a></li><li><a href="#rueckverfolgbarkeit">Rückverfolgbarkeit und Suche</a></li><li><a href="#review">Review, Freigabe und offene Fragen</a></li><li><a href="#audit">Audit-Log</a></li><li><a href="#plaene">Pläne, Tasks und Abdeckung</a></li><li><a href="#agenten">Agenten-Zugang</a></li><li><a href="#markdown">Markdown-Export und -Import</a></li><li><a href="#betrieb">Integrationen und Betrieb</a></li><li><a href="#nicht-ziele">Bewusst nicht vorgesehen</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p><strong>Stand:</strong> Dezember 2026. Alle Funktionen auf dieser Seite sind <strong>geplant</strong> und in der Spezifikation beschrieben, aber noch <strong>nicht verfügbar</strong>. In welcher Phase sie entstehen, zeigt die <a href="roadmap.html">Roadmap</a>.</p></blockquote>
+<p>SpecHub ordnet Inhalte als <strong>Workspace → Projekt → Specs, Entscheidungen und Pläne</strong>. Jedes Projekt hat einen kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederverwendet werden.</p>
+<h2 id="specs">Specs mit unveränderlichen Revisionen<a class="anchor" href="#specs" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 1.</em></p>
+<ul><li>Stabile ID je Projekt (<code>SPEC-12</code>), Titel, Owner, Tags.</li><li>Feste Abschnitte: Kontext und Problem, Ziele, Nicht-Ziele, Anforderungen, Akzeptanzkriterien, Randbedingungen (technisch, regulatorisch), offene Fragen.</li><li>Nummerierte Revisionen mit den Status <code>Draft</code> → <code>In Review</code> → <code>Approved</code> → <code>Superseded</code>, dazu <code>Rejected</code>; die Spec selbst kann <code>Archived</code> werden.</li><li>Eine freigegebene Revision wird nie verändert. Jeder Änderungsversuch – egal ob über UI, REST oder MCP – wird abgelehnt, mit dem Hinweis, wie man eine neue Revision anlegt.</li><li>Diff zwischen zwei beliebigen Revisionen auf Ebene der Abschnitte und der einzelnen Anforderungen und Kriterien.</li></ul>
+<h2 id="anforderungen">Anforderungen und Akzeptanzkriterien<a class="anchor" href="#anforderungen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 1.</em></p>
+<ul><li>Anforderungen sind eigene Objekte mit stabiler ID (<code>REQ-12.3</code>), Priorität Must/Should/Could und Markdown-Text. Die ID bleibt über Revisionen gleich, auch wenn sich der Text ändert.</li><li>Akzeptanzkriterien (<code>AC-12.3.1</code>) hängen an genau einer Anforderung. Given/When/Then wird empfohlen, aber nicht erzwungen – die Oberfläche zeigt nur einen Hinweis.</li></ul>
+<h2 id="entscheidungen">Entscheidungen (ADRs)<a class="anchor" href="#entscheidungen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 2.</em></p>
+<ul><li>Fortlaufende Nummer je Projekt (<code>ADR-7</code>), Status <code>Proposed</code> → <code>Accepted</code> | <code>Rejected</code>, später <code>Superseded</code> mit Verweis auf die ablösende Entscheidung.</li><li>Felder: Kontext, betrachtete Optionen mit Vor- und Nachteilen, Entscheidung, Konsequenzen, Entscheider, Datum.</li><li>Verknüpft mit Specs und einzelnen Anforderungen, projektweit oder spec-bezogen.</li><li>Herkunft wird festgehalten: von Mensch oder Agent vorgeschlagen, bei Agenten mit der Task, in der die Entscheidung entstand.</li></ul>
+<h2 id="rueckverfolgbarkeit">Rückverfolgbarkeit und Suche<a class="anchor" href="#rueckverfolgbarkeit" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 2.</em></p>
+<ul><li>Anforderung → Akzeptanzkriterium → Task → Nachweis und Entscheidung ↔ Anforderung, in beide Richtungen.</li><li>Volltextsuche über Specs, Entscheidungen und Tasks mit PostgreSQL-Bordmitteln.</li><li>Externe Verweise (System, Typ, URL, externe ID) an Specs und Tasks als Vorbereitung für spätere Integrationen.</li></ul>
+<h2 id="review">Review, Freigabe und offene Fragen<a class="anchor" href="#review" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 3.</em></p>
+<ul><li>Review-Anfrage auf eine Revision mit benannten Reviewern.</li><li>Kommentare verankert an einem Abschnitt, einer Anforderung oder einem Kriterium; beantwortbar und als erledigt markierbar.</li><li>Je Projekt einstellbar: Anzahl nötiger Freigaben und ob der Autor selbst freigeben darf. Standard: eine Freigabe, nicht durch den Autor.</li><li>Freigabe nur ohne offene Kommentare und ohne offene <strong>blockierende</strong> Fragen – und nur durch Menschen mit der Rolle Maintainer oder Admin.</li><li>Offene Fragen von Menschen und Agenten zu Specs oder Tasks; aus einer Antwort entsteht mit einer Aktion ein ADR-Entwurf oder ein Spec-Änderungsvorschlag.</li></ul>
+<h2 id="audit">Audit-Log<a class="anchor" href="#audit" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 3 (Grundlage ab Phase 1).</em></p>
+<ul><li>Unveränderliches Protokoll aller schreibenden Vorgänge: wer (Mensch oder Agent, bei Agenten welches Token), was, wann, vorher und nachher.</li><li>Je Objekt in der Oberfläche einsehbar, projektweit filterbar und als CSV oder JSON exportierbar.</li><li>Append-only in der Datenbank, mit Hash-Kette, damit Manipulationen erkennbar werden.</li></ul>
+<h2 id="plaene">Pläne, Tasks und Abdeckung<a class="anchor" href="#plaene" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 4.</em></p>
+<ul><li>Ein Plan gehört zu genau einer freigegebenen Revision: kurzer Umsetzungsansatz plus Tasks.</li><li>Tasks mit verknüpften Anforderungen und Kriterien, Abhängigkeiten, Status (<code>Todo</code>, <code>In Progress</code>, <code>Blocked</code>, <code>In Review</code>, <code>Done</code>), Bearbeiter (Mensch oder Agent), Nachweisen (PR, Commit, Testlauf, Sonstiges) und Notizen.</li><li><strong>Veraltet-Markierung:</strong> Wird eine neue Revision freigegeben, markiert SpecHub Plan und Tasks, deren Anforderungen sich geändert haben, und zeigt, was sich geändert hat.</li><li><strong>Abdeckungsansicht:</strong> Welche Anforderungen und Kriterien haben noch keine Task, welche sind erledigt und belegt?</li></ul>
+<h2 id="agenten">Agenten-Zugang<a class="anchor" href="#agenten" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 5.</em> Eigene Agenten-Identitäten mit Token, REST-API mit OpenAPI und MCP-Server mit Kontextpaket – ausführlich auf der Seite <a href="agenten.html">Für Agenten</a>.</p>
+<h2 id="markdown">Markdown-Export und -Import<a class="anchor" href="#markdown" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 1 (Specs) und Phase 2 (Entscheidungen).</em></p>
+<p>Jede Spec und jede Entscheidung lässt sich als Markdown-Datei mit YAML-Frontmatter exportieren und verlustfrei wieder importieren. Das Format beschreibt die Konzeptseite <a href="doku/format.html">Markdown-Austauschformat</a>.</p>
+<h2 id="betrieb">Integrationen und Betrieb<a class="anchor" href="#betrieb" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p><em>Geplant für Phase 6.</em></p>
+<ul><li>In der ersten Version <strong>keine</strong> Anbindung an Fremdsysteme. Azure DevOps, GitHub und Jira sollen später folgen.</li><li>Vorbereitet werden signierte ausgehende Webhooks für Ereignisse (Spec freigegeben, Entscheidung angenommen, Task-Status geändert) und eine klar abgegrenzte Adapter-Schnittstelle – ohne halbfertige Adapter.</li><li>Betrieb als Container: <code>docker compose up</code> soll App, MCP-Server und Datenbank mit Beispieldaten starten. Konfiguration nur über Umgebungsvariablen, Health- und Readiness-Endpunkte, strukturierte JSON-Logs ohne Spec-Inhalte und ohne Token.</li></ul>
+<h2 id="nicht-ziele">Bewusst nicht vorgesehen<a class="anchor" href="#nicht-ziele" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li>Kein Agenten-Scope mit Freigaberechten – auch nicht später.</li><li>Kein Git-Sync und keine Fremdsystem-Integrationen in der ersten Version.</li><li>Keine gleichzeitige Echtzeit-Bearbeitung desselben Entwurfs.</li><li>Kein gehosteter Multi-Tenant-SaaS-Betrieb.</li></ul></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>SpecHub</strong> (Spec-Driven Development) – Selbst gehosteter Hub für spec-driven Development: freigegebene Specs, Entscheidungen und Tasks für Menschen und KI-Agenten – in Entwicklung. </p></div>
+    <p>Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter FSL-1.1-ALv2. Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+    <nav aria-label="Rechtliches und Service"><p><a href="mitmachen.html#lizenz">Lizenz</a> · <a href="mitmachen.html#sicherheit">Sicherheitslücke melden</a> · <a href="https://github.com/mupf-dev/spechub" rel="noopener">Quellcode</a> · <a href="suche.html">Suche</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<script src="assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

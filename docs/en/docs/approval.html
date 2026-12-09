@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permissions, approval and audit · SpecHub</title>
+<meta name="description" content="Roles for humans, scopes for agents, the approval gate and the immutable audit log with hash chain.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpecHub">
+<meta property="og:title" content="Permissions, approval and audit · SpecHub">
+<meta property="og:description" content="Roles for humans, scopes for agents, the approval gate and the immutable audit log with hash chain.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/approval.html">
+<link rel="alternate" hreflang="de" href="../../doku/freigabe.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/approval.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/freigabe.html">
+<link rel="stylesheet" href="../../assets/style.css?v=3273f3030e">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="SpecHub (Spec-Driven Development) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><span class="brand-text"><span class="brand-name">SpecHub</span><span class="brand-sub">Spec-Driven Development · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/agents.html">For agents</a></li><li><a href="../../en/roadmap.html">Roadmap</a></li><li><a href="../../en/docs/index.html" aria-current="page">Concepts</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/freigabe.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Permissions, approval and audit</span></li></ol></nav><p class="eyebrow">Concepts</p><h1>Permissions, approval and audit</h1><p class="lead">Roles for humans, scopes for agents, the approval gate and the immutable audit log with hash chain.</p><p class="meta">Adapted from: SPEC-1, ADR-6, ADR-8, ADR-9</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#actors">Actors</a></li><li><a href="#permission-matrix-per-project">Permission matrix (per project)</a></li><li><a href="#approval-gate">Approval gate</a></li><li><a href="#sign-in">Sign-in</a></li><li><a href="#audit-log">Audit log</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p>Concept – planned, not yet implemented.</p></blockquote>
+<h2 id="actors">Actors<a class="anchor" href="#actors" aria-label="Link to this section">#</a></h2>
+<p>Every call into the service layer carries an <strong>actor</strong>: a human (user) or an agent (agent plus the token used). Permissions are checked in the service layer only; web UI, REST and MCP decide nothing on their own.</p>
+<h2 id="permission-matrix-per-project">Permission matrix (per project)<a class="anchor" href="#permission-matrix-per-project" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Action</th><th scope="col">Reader</th><th scope="col">Contributor</th><th scope="col">Maintainer</th><th scope="col">Admin</th><th scope="col">Agent <code>read</code></th><th scope="col">Agent <code>propose</code></th></tr></thead><tbody><tr><td>read</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>create/edit draft, comment, ask question</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓ (own drafts)</td></tr><tr><td>request review</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td></tr><tr><td>propose ADR</td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>–</td><td>✓</td></tr><tr><td>approve revision, accept/reject ADR</td><td>–</td><td>–</td><td>✓</td><td>✓</td><td>–</td><td>–</td></tr></tbody></table></div>
+<h2 id="approval-gate">Approval gate<a class="anchor" href="#approval-gate" aria-label="Link to this section">#</a></h2>
+<p>A revision can only be approved if</p>
+<ul><li>the actor is a <strong>human</strong> with the Maintainer or Admin role,</li><li><strong>no comment</strong> is unresolved and <strong>no blocking question</strong> is open,</li><li>the project rule is met (default: one approval, not by the author),</li><li>the draft is based on the <strong>latest approved revision</strong>.</li></ul>
+<p>If a condition fails, the error carries a stable code and the right next step.</p>
+<h2 id="sign-in">Sign-in<a class="anchor" href="#sign-in" aria-label="Link to this section">#</a></h2>
+<ul><li>Humans: generic OIDC with authorization code flow and PKCE (target environment Microsoft Entra ID), server-side sessions with idle and absolute timeouts.</li><li>A development login can be enabled via environment variable; in production configuration the server refuses to start.</li><li>Agents: tokens are stored only as hashes, have a mandatory expiry (at most 365 days) and can be revoked individually.</li></ul>
+<h2 id="audit-log">Audit log<a class="anchor" href="#audit-log" aria-label="Link to this section">#</a></h2>
+<ul><li>Every write creates an entry in the <strong>same transaction</strong>: timestamp, project, actor (for agents with token), action, object, state before and after.</li><li>The table is <strong>append-only</strong>: updates, deletes and truncation are refused by the database.</li><li>Each entry references its predecessor via SHA-256 (<strong>hash chain</strong>); a verify function detects tampering.</li><li>View per object, project-wide filter, export as CSV or JSON.</li><li>Logs contain neither spec content nor tokens.</li></ul></article><nav class="pager" aria-label="More pages"><a rel="prev" href="model.html"><span aria-hidden="true">←</span> Data model and revisions</a><a rel="next" href="format.html">Markdown exchange format <span aria-hidden="true">→</span></a></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9 9h10M9 14h14M9 19h6" class="logo-wire" stroke-linecap="round" stroke-width="2.4"/><path d="M17 21.5l2.6 2.6L25 18.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg><p><strong>SpecHub</strong> (Spec-Driven Development) – Self-hosted hub for spec-driven development: approved specs, decisions and tasks for humans and AI agents – in development. </p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under FSL-1.1-ALv2. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/spechub" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>
