@@ -1,11 +1,11 @@
 ---
 title: Features
-summary: What SpecHub does and is meant to do – available are specs with immutable revisions, stable IDs, diff, decisions, traceability, search, review and approval, open questions, plans and tasks with coverage, Markdown export/import, audit log, OIDC and REST API; single-user mode in progress; agent access, webhooks and compliance catalogs are planned.
+summary: What SpecHub does and is meant to do – available are specs with immutable revisions, stable IDs, diff, decisions, traceability, search, review and approval, open questions, plans and tasks with coverage, single-user mode, agent access via REST and MCP with context bundle, Markdown export/import, audit log and OIDC; webhooks and compliance catalogs are planned.
 toc: ja
 de: funktionen
 ---
 > **Status:** December 2026 – early development stage, testable self-hosted (`docker compose up`). Sections marked
-> **Available (phases 1–4)** are implemented and tested, **In progress** is being built; everything marked **Planned** is described in the specification
+> **Available** are implemented and tested, **In progress** is being built; everything marked **Planned** is described in the specification
 > but not implemented yet. The [roadmap](roadmap.html) shows in which phase it is built.
 
 SpecHub organises content as **workspace → project → specs, decisions and plans**. Every project has a short key,
@@ -18,7 +18,7 @@ and all objects get stable, readable IDs that are never reused.
 - Projects with a short key, members and roles (Admin, Maintainer, Contributor, Reader).
 - OIDC sign-in (target: Microsoft Entra ID). A development login can only be enabled in development; in production
   configuration the server refuses to start.
-- REST API under `/api/v1` with an OpenAPI description for all features of this phase.
+- REST API under `/api/v1` with an OpenAPI description – complete since phase 5, see [For agents](agents.html#rest).
 - German web UI, prepared for further languages.
 
 ## Specs with immutable revisions {#specs}
@@ -100,7 +100,7 @@ history per object – since phase 4 also for plans and tasks.
 
 ## Single-user mode {#single-user}
 
-**In progress.**
+**Available.**
 
 - For solo users: whoever works on a project alone can approve their own specs.
 - Open items that would otherwise block an approval can be overridden with a justification; the justification is
@@ -109,8 +109,12 @@ history per object – since phase 4 also for plans and tasks.
 
 ## Agent access {#agents}
 
-*Planned for phase 5.* The MCP server is only a placeholder so far. Separate agent identities with tokens, a REST API with OpenAPI and an MCP server with the
-context bundle – described in detail on [For agents](agents.html).
+**Available (phase 5).** Agent identities with scope `read` or `propose` per project, tokens stored only as hashes,
+with expiry and individually revocable; complete REST API with bearer tokens and OpenAPI; the MCP server with 15
+tools and the context bundle, also as “copy context for agents” in the UI. There are deliberately no tools for
+approving or accepting. Details on [For agents](agents.html).
+
+**In progress:** better link views between decisions, requirements and tasks.
 
 ## Markdown export and import {#markdown}
 

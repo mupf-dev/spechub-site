@@ -7,7 +7,7 @@ quelle: SPEC-1, ADR-6, ADR-8, ADR-9
 de: freigabe
 ---
 > Status: actors, roles, OIDC sign-in, the approval gate and the audit log with view, export and hash-chain
-> verification are implemented (phases 1 to 3); agent tokens are planned (phase 5).
+> verification, agent tokens (phase 5) and single-user mode are implemented.
 
 ## Actors
 
@@ -35,8 +35,8 @@ A revision can only be approved if
 
 If a condition fails, the error carries a stable code and the right next step.
 
-In **single-user mode** (in progress) solo users will be able to approve their own work and override open items with
-a justification that is recorded in the audit log. This never applies to agents.
+In **single-user mode** solo users approve their own work and can override open items with a justification that is
+recorded in the audit log. This never applies to agents.
 
 ## Sign-in
 

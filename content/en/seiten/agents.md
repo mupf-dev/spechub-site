@@ -1,18 +1,28 @@
 ---
 title: For agents
-summary: How AI agents are meant to work with SpecHub – separate identities with tokens, scopes read and propose, REST API, an MCP server with workflow tools and the context bundle. Planned for phase 5.
+summary: How AI agents work with SpecHub – separate identities with tokens, scopes read and propose, REST API, an MCP server with 15 workflow tools and the context bundle. Available since phase 5.
 toc: ja
 de: agenten
 ---
-> **Status:** December 2026. Agent access is **phase 5** and comes **next**; the MCP server is only a placeholder so far.
-> Available is the REST API with OpenAPI for the features of phases 1 to 4. This page describes the concept from
-> the specification.
+> **Status:** December 2026. Agent access is **available (phase 5)**: agent identities, the complete REST API,
+> the MCP server and the context bundle. Early development stage, testable self-hosted.
 
 ## Principle: agents propose, humans approve {#principle}
 
 In SpecHub, agents are full participants – with clear limits. They may read, work on tasks, propose decisions and
 spec changes and ask questions. **Approvals** – approving a spec revision, accepting a decision – can only be given by
 a human. The service layer checks this on every call, whether it comes via web UI, REST or MCP.
+
+## Setup {#setup}
+
+An admin creates an agent identity with scope `read` or `propose` in the project and issues a token. The MCP server
+is reachable at `/mcp` on your own instance, for example for Claude Code:
+
+```sh
+claude mcp add --transport http spechub https://<your-instance>/mcp --header "Authorization: Bearer <TOKEN>"
+```
+
+`<your-instance>` and `<TOKEN>` are placeholders: SpecHub is self-hosted, there is no public instance.
 
 ## Identities, tokens and scopes {#identities}
 
@@ -31,7 +41,7 @@ a human. The service layer checks this on every call, whether it comes via web U
 ## MCP server {#mcp}
 
 A remote MCP server over **Streamable HTTP**, authenticated with the same agent token as the REST API. The tools are
-shaped around workflows rather than mirroring REST endpoints one to one. Planned minimum set:
+built on the official TypeScript SDK and shaped around workflows rather than mirroring REST endpoints one to one. The 15 tools:
 
 | Tool | Purpose |
 |---|---|
@@ -45,6 +55,9 @@ shaped around workflows rather than mirroring REST endpoints one to one. Planned
 | `propose_decision` | create an ADR in status `Proposed` |
 | `propose_spec_change` | create a change proposal or draft revision – never changes an approved revision |
 | `ask_question`, `list_open_questions` | ask questions, optionally blocking, and list open ones |
+| `request_review` | request a review – the way to go when an approval is needed |
+
+There are **deliberately no** tools for approving or accepting.
 
 Every tool description explains **when** to use the tool and **what it does not do**. Error messages tell the agent
 what to do instead, for example:
@@ -88,7 +101,7 @@ agents see exactly the same working basis.
 
 ## REST API {#rest}
 
-*Available for the features of phases 1 to 4; the full scope is part of phase 5 (next).*
+*Fully available since phase 5; agents authenticate with bearer tokens, OpenAPI covers all response formats.*
 
 - Versioned under `/api/v1`, covering the full functionality of the UI.
 - OpenAPI description generated from code, served at a fixed URL.
@@ -98,7 +111,7 @@ agents see exactly the same working basis.
 
 ## A typical agent flow {#flow}
 
-From the planned acceptance test:
+From the acceptance test, which runs automatically against a fresh installation:
 
 1. The agent connects via MCP with a `propose` token.
 2. It fetches the context bundle for a task and claims it.

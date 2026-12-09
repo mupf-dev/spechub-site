@@ -61,7 +61,7 @@ de: index
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><b>3 entry points</b><span>web UI, REST API and MCP server on one service layer</span></div></li>
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>0 approval rights</b><span>for agents – enforced server-side, not just in the UI</span></div></li>
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div><b>1 call</b><span>gives agents the complete context bundle as Markdown</span></div></li>
-    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></span><div><b>Phases 1–4 done</b><span>early development stage, testable self-hosted</span></div></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></span><div><b>Phases 1–5 done</b><span>early development stage, testable self-hosted</span></div></li>
   </ul>
 </div>
 
@@ -88,7 +88,7 @@ de: index
     <div class="section-head">
       <p class="eyebrow">How it is meant to work</p>
       <h2 id="flow">From draft to evidenced result.</h2>
-      <p>The planned core flow – and at the same time the acceptance test SpecHub has to pass on a fresh installation.</p>
+      <p>The core flow – and at the same time the nine-step acceptance test, which now runs automatically against a fresh installation.</p>
     </div>
     <ol class="steps">
       <li><h3>Specify</h3><p>A human creates a spec with requirements and acceptance criteria, each with a stable ID, and submits it for review.</p></li>
@@ -133,5 +133,5 @@ de: index
   <div class="wrap">
     <div>
       <p class="eyebrow">Status: December 2026</p>
-      <h2 id="status-cta">Early development stage – phases 1 to 4 are complete.</h2>
-      <p>With <code>docker compose up</code> you can already run: projects with roles and OIDC sign-in, specs with immutable revisions, stable IDs and diff, decisions (ADRs) with life cycle and per-requirement traceability, full-text search, review with named reviewers, anchored comments and approval gate, open questions, plans and tasks with evidence, stale marking and coverage view, lossless Markdown export/import, and the audit log with view, export and hash-chain verification – backed by 478 tests plus 67 web UI tests. Agent tokens, MCP tools and the context bundle follow. Early development stage, testable self-hosted. SpecHub is itself built spec-driven: its own spec is the first use case.</p>
+      <h2 id="status-cta">Early development stage – phases 1 to 5 are complete.</h2>
+      <p>With <code>docker compose up</code> you can already run: projects with roles and OIDC sign-in, specs with immutable revisions, stable IDs and diff, decisions (ADRs) with life cycle and per-requirement traceability, full-text search, review with named reviewers, anchored comments and approval gate, open questions, plans and tasks with evidence, stale marking and coverage view, single-user mode, agent identities with tokens, the MCP server with 15 tools and the context bundle, lossless Markdown export/import, and the audit log with view, export and hash-chain verification – backed by 540 tests plus 84 web UI tests, including an automated acceptance test covering all nine steps. Webhooks, operations documentation and hardening follow. Early development stage, testable self-hosted. SpecHub is itself built spec-driven: its own spec is the first use case.</p>

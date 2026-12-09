@@ -1,10 +1,10 @@
 ---
 title: Funktionen
-summary: Was SpecHub kann und können soll – verfügbar sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Entscheidungen, Rückverfolgung, Suche, Review und Freigabe, offene Fragen, Pläne und Tasks mit Abdeckung, Markdown-Export/-Import, Audit-Log, OIDC und REST-API; Einzelmodus in Arbeit; Agenten-Zugang, Webhooks und Compliance-Kataloge sind geplant.
+summary: Was SpecHub kann und können soll – verfügbar sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Entscheidungen, Rückverfolgung, Suche, Review und Freigabe, offene Fragen, Pläne und Tasks mit Abdeckung, Einzelmodus, Agenten-Zugang per REST und MCP mit Kontextpaket, Markdown-Export/-Import, Audit-Log und OIDC; Webhooks und Compliance-Kataloge sind geplant.
 toc: ja
 ---
 > **Stand:** Dezember 2026 – früher Entwicklungsstand, selbst gehostet testbar (`docker compose up`).
-> Abschnitte mit **Verfügbar (Phase 1–4)** sind umgesetzt und getestet, **In Arbeit** wird gerade gebaut; alles mit **Geplant** ist in der Spezifikation
+> Abschnitte mit **Verfügbar** sind umgesetzt und getestet, **In Arbeit** wird gerade gebaut; alles mit **Geplant** ist in der Spezifikation
 > beschrieben, aber noch nicht umgesetzt. In welcher Phase es entsteht, zeigt die [Roadmap](roadmap.html).
 
 SpecHub ordnet Inhalte als **Workspace → Projekt → Specs, Entscheidungen und Pläne**. Jedes Projekt hat einen
@@ -17,7 +17,7 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 - Projekte mit kurzem Schlüssel, Mitgliedern und Rollen (Admin, Maintainer, Contributor, Reader).
 - Anmeldung per OIDC (Ziel: Microsoft Entra ID). Ein Entwicklungs-Login lässt sich nur in der Entwicklung
   einschalten; in Produktionskonfiguration verweigert der Server den Start.
-- REST-API unter `/api/v1` mit OpenAPI-Beschreibung für alle Funktionen dieser Phase.
+- REST-API unter `/api/v1` mit OpenAPI-Beschreibung – seit Phase 5 vollständig, siehe [Für Agenten](agenten.html#rest).
 - Deutsche Web-Oberfläche, vorbereitet für weitere Sprachen.
 
 ## Specs mit unveränderlichen Revisionen {#specs}
@@ -102,7 +102,7 @@ und Historie je Objekt – seit Phase 4 auch für Pläne und Tasks.
 
 ## Einzelmodus {#einzelmodus}
 
-**In Arbeit.**
+**Verfügbar.**
 
 - Für Alleinnutzer: Wer allein an einem Projekt arbeitet, kann seine Specs selbst freigeben.
 - Offene Punkte, die eine Freigabe sonst sperren, lassen sich mit einer Begründung übersteuern; die Begründung landet
@@ -111,8 +111,12 @@ und Historie je Objekt – seit Phase 4 auch für Pläne und Tasks.
 
 ## Agenten-Zugang {#agenten}
 
-*Geplant für Phase 5.* Der MCP-Server ist bisher nur ein Platzhalter. Eigene Agenten-Identitäten mit Token, REST-API mit OpenAPI und MCP-Server mit
-Kontextpaket – ausführlich auf der Seite [Für Agenten](agenten.html).
+**Verfügbar (Phase 5).** Agenten-Identitäten mit Scope `read` oder `propose` je Projekt, Token nur als Hash
+gespeichert, mit Ablaufdatum und einzeln widerrufbar; vollständige REST-API mit Bearer-Token und OpenAPI; MCP-Server
+mit 15 Werkzeugen und das Kontextpaket, auch als „Kontext für Agenten kopieren“ in der Oberfläche. Werkzeuge zum
+Freigeben oder Annehmen gibt es bewusst nicht. Ausführlich auf der Seite [Für Agenten](agenten.html).
+
+**In Arbeit:** bessere Verknüpfungs-Ansichten zwischen Entscheidungen, Anforderungen und Tasks.
 
 ## Markdown-Export und -Import {#markdown}
 

@@ -1,11 +1,10 @@
 ---
 title: Für Agenten
-summary: Wie KI-Agenten mit SpecHub arbeiten sollen – eigene Identitäten mit Token, Scopes read und propose, REST-API, MCP-Server mit Arbeitsablauf-Werkzeugen und das Kontextpaket. Geplant für Phase 5.
+summary: Wie KI-Agenten mit SpecHub arbeiten – eigene Identitäten mit Token, Scopes read und propose, REST-API, MCP-Server mit 15 Arbeitsablauf-Werkzeugen und das Kontextpaket. Verfügbar seit Phase 5.
 toc: ja
 ---
-> **Stand:** Dezember 2026. Der Agenten-Zugang ist **Phase 5** und kommt **als Nächstes**; der MCP-Server ist bisher nur ein
-> Platzhalter. Verfügbar ist die REST-API mit OpenAPI für die Funktionen der Phasen 1 bis 4. Diese Seite beschreibt das
-> Konzept aus der Spezifikation.
+> **Stand:** Dezember 2026. Der Agenten-Zugang ist **verfügbar (Phase 5)**: Agenten-Identitäten, vollständige
+> REST-API, MCP-Server und Kontextpaket. Früher Entwicklungsstand, selbst gehostet testbar.
 
 ## Grundsatz: Agenten schlagen vor, Menschen geben frei {#grundsatz}
 
@@ -13,6 +12,17 @@ Agenten sind in SpecHub vollwertige Beteiligte – mit klaren Grenzen. Sie dürf
 Entscheidungen und Spec-Änderungen vorschlagen und Fragen stellen. **Freigaben** – eine Spec-Revision freigeben, eine
 Entscheidung annehmen – kann ausschließlich ein Mensch erteilen. Das prüft die Service-Schicht bei jedem Aufruf,
 gleich ob er über Web-UI, REST oder MCP kommt.
+
+## Einrichten {#einrichten}
+
+Ein Admin legt im Projekt eine Agenten-Identität mit Scope `read` oder `propose` an und erzeugt ein Token. Der
+MCP-Server ist unter `/mcp` der eigenen Instanz erreichbar, zum Beispiel für Claude Code:
+
+```sh
+claude mcp add --transport http spechub https://<deine-instanz>/mcp --header "Authorization: Bearer <TOKEN>"
+```
+
+`<deine-instanz>` und `<TOKEN>` sind Platzhalter: SpecHub läuft selbst gehostet, eine öffentliche Instanz gibt es nicht.
 
 ## Identitäten, Token und Scopes {#identitaeten}
 
@@ -31,8 +41,8 @@ gleich ob er über Web-UI, REST oder MCP kommt.
 ## MCP-Server {#mcp}
 
 Ein entfernt erreichbarer MCP-Server über **Streamable HTTP**, angemeldet mit demselben Agenten-Token wie die
-REST-API. Die Werkzeuge sind auf Arbeitsabläufe zugeschnitten und nicht 1:1 die REST-Endpunkte. Geplanter
-Mindestumfang:
+REST-API, gebaut auf dem offiziellen TypeScript-SDK. Die Werkzeuge sind auf Arbeitsabläufe zugeschnitten und nicht
+1:1 die REST-Endpunkte. Die 15 Werkzeuge:
 
 | Werkzeug | Zweck |
 |---|---|
@@ -46,6 +56,9 @@ Mindestumfang:
 | `propose_decision` | ADR im Status `Proposed` anlegen |
 | `propose_spec_change` | Änderungsvorschlag bzw. Draft-Revision anlegen – verändert nie eine freigegebene Revision |
 | `ask_question`, `list_open_questions` | Fragen stellen, optional blockierend, und offene Fragen abrufen |
+| `request_review` | eine Review-Anfrage stellen – der Weg, wenn eine Freigabe nötig ist |
+
+Werkzeuge zum Freigeben oder Annehmen gibt es **bewusst nicht**.
 
 Jede Werkzeugbeschreibung erklärt, **wann** das Werkzeug zu verwenden ist und **was es nicht tut**. Fehlermeldungen
 sagen dem Agenten, was er stattdessen tun kann, zum Beispiel:
@@ -90,7 +103,7 @@ und Agent sehen also genau dieselbe Arbeitsgrundlage.
 
 ## REST-API {#rest}
 
-*Für die Funktionen der Phasen 1 bis 4 verfügbar; vollständiger Umfang ist Teil von Phase 5 (als Nächstes).*
+*Vollständig verfügbar seit Phase 5; Anmeldung für Agenten per Bearer-Token, OpenAPI mit allen Antwortformaten.*
 
 - Versioniert unter `/api/v1`, deckt den gesamten Funktionsumfang der Oberfläche ab.
 - OpenAPI-Beschreibung, aus dem Code erzeugt, unter einer festen URL.
@@ -100,7 +113,7 @@ und Agent sehen also genau dieselbe Arbeitsgrundlage.
 
 ## Ein typischer Agenten-Ablauf {#ablauf}
 
-Aus dem geplanten Abnahmetest:
+Aus dem Abnahmetest, der automatisiert gegen eine frische Installation läuft:
 
 1. Der Agent verbindet sich per MCP mit einem `propose`-Token.
 2. Er holt das Kontextpaket zu einer Task und übernimmt sie.

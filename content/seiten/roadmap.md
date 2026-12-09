@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Stand und Phasen von SpecHub – Phasen 0 bis 4 sind abgeschlossen, Phase 5 ist die nächste, Phasen 6 und 7 (inklusive Compliance-Katalogen) sind geplant.
+summary: Stand und Phasen von SpecHub – Phasen 0 bis 5 sind abgeschlossen, Phase 6 ist die nächste, Phase 7 (inklusive Compliance-Katalogen) sind geplant.
 toc: ja
 ---
 SpecHub entsteht **in Phasen**. Jede Phase soll lauffähig und getestet sein, bevor die nächste beginnt. Das Projekt
@@ -17,8 +17,8 @@ arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen
 <li class="done"><span class="n">Phase</span><strong>Entscheidungen und Rückverfolgbarkeit</strong><span class="status-ok">Abgeschlossen</span><p>ADRs, Verknüpfungen, Suche, externe Verweise.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Review und Audit</strong><span class="status-ok">Abgeschlossen</span><p>Review und Freigabe, offene Fragen, Audit-Log.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Pläne und Tasks</strong><span class="status-ok">Abgeschlossen</span><p>Tasks, Veraltet-Markierung, Abdeckungsansicht.</p></li>
-<li class="next"><span class="n">Phase</span><strong>Agenten-Zugang</strong><span class="status-run">Als Nächstes</span><p>Agenten-Identitäten, REST-API mit OpenAPI, MCP-Server, Kontextpaket.</p></li>
-<li><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-plan">Geplant</span><p>Webhooks, Betriebsdoku, Beispieldaten, Härtung, Abnahmetest.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Agenten-Zugang</strong><span class="status-ok">Abgeschlossen</span><p>Agenten-Identitäten, REST-API mit OpenAPI, MCP-Server, Kontextpaket.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-run">Als Nächstes</span><p>Webhooks, Betriebsdoku, Beispieldaten, Härtung.</p></li>
 <li><span class="n">Phase</span><strong>Compliance-Kataloge</strong><span class="status-plan">Geplant</span><p>Unternehmensweite Vorgaben, Statement of Applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 :::
@@ -51,7 +51,7 @@ Alle Tasks der Phase sind erledigt, 173 automatisierte Tests laufen gegen eine e
 - Audit-Einträge für alle schreibenden Vorgänge dieser Phase, mit Hash-Kette
 - REST-API mit OpenAPI-Beschreibung für alle Funktionen dieser Phase
 
-Der MCP-Server ist in dieser Phase nur ein Platzhalter.
+Der MCP-Server war in dieser Phase nur ein Platzhalter; umgesetzt wurde er in Phase 5.
 
 ## Phase 2 – Entscheidungen, Verknüpfungen, Rückverfolgbarkeit, Suche {#phase-2}
 
@@ -82,26 +82,36 @@ Nach Phase 4 laufen 478 automatisierte Tests gegen eine echte PostgreSQL-Datenba
 
 ### Einzelmodus {#einzelmodus}
 
-<span class="status-run">In Arbeit</span>
+<span class="status-ok">Abgeschlossen</span>
 
-Alleinnutzer sollen ihre Specs selbst freigeben können; offene Punkte lassen sich mit Begründung übersteuern, die im
-Audit-Log landet. Agenten können das nie.
+Alleinnutzer geben ihre Specs selbst frei; offene Punkte lassen sich mit Begründung übersteuern, die im Audit-Log
+steht. Agenten können das nie.
 
 ## Phase 5 – Agenten, REST-API, OpenAPI, MCP, Kontextpaket {#phase-5}
 
-<span class="status-run">Als Nächstes</span>
+<span class="status-ok">Abgeschlossen</span>
 
 Agenten-Identitäten mit Token und Scopes, vollständige REST-API mit OpenAPI, MCP-Server mit allen Werkzeugen und
-hilfreichen Fehlermeldungen, das Kontextpaket in Service, REST, MCP und Oberfläche. Details: [Für Agenten](agenten.html).
+hilfreichen Fehlermeldungen (15 Werkzeuge, bewusst keines zum Freigeben), das Kontextpaket in Service, REST, MCP und
+Oberfläche. Details: [Für Agenten](agenten.html).
+
+Nach Phase 5 laufen 540 automatisierte Tests, dazu 84 Tests der Web-Oberfläche – darunter ein automatisierter
+Abnahmetest mit allen neun Schritten des Auftrags.
+
+### Verknüpfungs-Ansichten {#verknuepfungen}
+
+<span class="status-run">In Arbeit</span>
+
+Bessere Ansichten für die Verknüpfungen zwischen Entscheidungen, Anforderungen und Tasks.
 
 ## Phase 6 – Webhooks, Betrieb, Beispieldaten, Härtung {#phase-6}
 
-<span class="status-plan">Geplant</span>
+<span class="status-run">Als Nächstes</span>
 
 Signierte Webhooks mit Wiederholung und Zustellprotokoll, Adapter-Schnittstelle, Betriebsdokumentation (Konfiguration,
 OIDC mit Entra ID, Backup, Rollen), Import der eigenen Spec und ADRs als Beispieldaten, Härtung (Rate Limits,
-Security-Header, Log-Schwärzung, Abhängigkeitsprüfung) und ein automatisierter Abnahmetest auf einer frischen
-Installation.
+Security-Header, Log-Schwärzung, Abhängigkeitsprüfung).
+Der automatisierte Abnahmetest auf einer frischen Installation läuft bereits seit Phase 5.
 
 ## Phase 7 – Compliance-Kataloge {#phase-7}
 
@@ -119,6 +129,7 @@ Beschrieben in der zweiten Spezifikation **SPEC-2**, umgesetzt erst nach der Abn
 
 ## Abnahme {#abnahme}
 
+Der folgende Ablauf läuft seit Phase 5 als automatisierter Test gegen eine frische Installation.
 Fertig ist SpecHub, wenn ein neunstufiger Ablauf auf einer frischen Installation per `docker compose up` durchläuft:
 Spec anlegen und ins Review stellen, kommentieren und freigeben (nicht durch den Autor), Plan mit Abdeckungslücke,
 Agent arbeitet per MCP an einer Task, Freigabeversuch des Agenten wird abgelehnt, Mensch nimmt die Entscheidung an,

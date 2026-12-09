@@ -5,8 +5,8 @@ group: konzept
 order: 20
 quelle: SPEC-1, ADR-6, ADR-8, ADR-9
 ---
-> Stand: Akteure, Rollen, OIDC-Anmeldung, Freigabesperre und das Audit-Log mit Ansicht, Export und Prüfung der
-> Hash-Kette sind umgesetzt (Phasen 1 bis 3); Agenten-Token sind geplant (Phase 5).
+> Stand: Akteure, Rollen, OIDC-Anmeldung, Freigabesperre, Audit-Log mit Ansicht, Export und Prüfung der Hash-Kette,
+> Agenten-Token (Phase 5) und Einzelmodus sind umgesetzt.
 
 ## Akteure
 
@@ -35,8 +35,8 @@ Eine Revision lässt sich nur freigeben, wenn
 
 Scheitert eine Bedingung, nennt die Fehlermeldung einen stabilen Code und den richtigen nächsten Schritt.
 
-Im **Einzelmodus** (in Arbeit) sollen Alleinnutzer selbst freigeben und offene Punkte mit Begründung übersteuern
-können; die Begründung landet im Audit-Log. Für Agenten gilt das nie.
+Im **Einzelmodus** geben Alleinnutzer selbst frei und können offene Punkte mit Begründung übersteuern; die
+Begründung steht im Audit-Log. Für Agenten gilt das nie.
 
 ## Anmeldung
 

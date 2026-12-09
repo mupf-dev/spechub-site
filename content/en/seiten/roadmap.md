@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Status and phases of SpecHub – phases 0 to 4 are done, phase 5 is next, phases 6 and 7 (including compliance catalogs) are planned.
+summary: Status and phases of SpecHub – phases 0 to 5 are done, phase 6 is next, phase 7 (including compliance catalogs) are planned.
 toc: ja
 de: roadmap
 ---
@@ -18,8 +18,8 @@ works spec-driven itself: specification, decisions and plan live in the
 <li class="done"><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-ok">Done</span><p>ADRs, links, search, external references.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Review and audit</strong><span class="status-ok">Done</span><p>Review and approval, open questions, audit log.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-ok">Done</span><p>Tasks, stale marking, coverage view.</p></li>
-<li class="next"><span class="n">Phase</span><strong>Agent access</strong><span class="status-run">Next</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
-<li><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-plan">Planned</span><p>Webhooks, operations docs, sample data, hardening, acceptance test.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Agent access</strong><span class="status-ok">Done</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-run">Next</span><p>Webhooks, operations docs, sample data, hardening.</p></li>
 <li><span class="n">Phase</span><strong>Compliance catalogs</strong><span class="status-plan">Planned</span><p>Organisation-wide requirements, statement of applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 :::
@@ -52,7 +52,7 @@ starts the application with its database. Implemented:
 - Audit entries for all writes of this phase, with hash chain
 - REST API with OpenAPI description for all features of this phase
 
-The MCP server is only a placeholder in this phase.
+The MCP server was only a placeholder in this phase; it was built in phase 5.
 
 ## Phase 2 – decisions, links, traceability, search {#phase-2}
 
@@ -83,25 +83,36 @@ After phase 4, 478 automated tests run against a real PostgreSQL database, plus 
 
 ### Single-user mode {#single-user}
 
-<span class="status-run">In progress</span>
+<span class="status-ok">Done</span>
 
-Solo users will be able to approve their own specs; open items can be overridden with a justification that is recorded
-in the audit log. Agents never can.
+Solo users approve their own specs; open items can be overridden with a justification that is recorded in the audit
+log. Agents never can.
 
 ## Phase 5 – agents, REST API, OpenAPI, MCP, context bundle {#phase-5}
 
-<span class="status-run">Next</span>
+<span class="status-ok">Done</span>
 
 Agent identities with tokens and scopes, a complete REST API with OpenAPI, the MCP server with all tools and helpful
-error messages, and the context bundle in service, REST, MCP and UI. Details: [For agents](agents.html).
+error messages (15 tools, deliberately none for approving), and the context bundle in service, REST, MCP and UI.
+Details: [For agents](agents.html).
+
+After phase 5, 540 automated tests run, plus 84 web UI tests – including an automated acceptance test covering all
+nine steps of the brief.
+
+### Link views {#link-views}
+
+<span class="status-run">In progress</span>
+
+Better views of the links between decisions, requirements and tasks.
 
 ## Phase 6 – webhooks, operations, sample data, hardening {#phase-6}
 
-<span class="status-plan">Planned</span>
+<span class="status-run">Next</span>
 
 Signed webhooks with retry and delivery log, adapter interface, operations documentation (configuration, OIDC with
 Entra ID, backup, roles), import of SpecHub's own spec and ADRs as sample data, hardening (rate limits, security
-headers, log redaction, dependency audit) and an automated acceptance test on a fresh installation.
+headers, log redaction, dependency audit).
+The automated acceptance test on a fresh installation already runs since phase 5.
 
 ## Phase 7 – compliance catalogs {#phase-7}
 
@@ -119,6 +130,7 @@ Described in the second specification **SPEC-2**, to be built only after accepta
 
 ## Acceptance {#acceptance}
 
+The following flow runs as an automated test against a fresh installation since phase 5.
 SpecHub is done when a nine-step flow runs on a fresh installation with `docker compose up`: create a spec and submit
 it for review, comment and approve (not by the author), a plan with a coverage gap, an agent works on a task via MCP,
 the agent's approval attempt is refused, a human accepts the decision, a new revision marks the affected task stale,
