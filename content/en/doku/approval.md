@@ -6,7 +6,8 @@ order: 20
 quelle: SPEC-1, ADR-6, ADR-8, ADR-9
 de: freigabe
 ---
-> Concept – planned, not yet implemented.
+> Status: actors, roles, OIDC sign-in and the audit log with hash chain are implemented since phase 1; agent tokens
+> (phase 5), the complete approval gate and the audit view (phase 3) are planned.
 
 ## Actors
 

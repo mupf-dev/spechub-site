@@ -1,17 +1,28 @@
 ---
 title: Funktionen
-summary: Was SpecHub können soll – Specs mit Revisionen, Anforderungen mit stabilen IDs, Entscheidungen, Pläne und Tasks, Review und Freigabe, Audit-Log, Rückverfolgbarkeit und Markdown-Austausch. Alles geplant, noch nicht verfügbar.
+summary: Was SpecHub kann und können soll – verfügbar seit Phase 1 sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Markdown-Export/-Import, Audit-Log, OIDC und REST-API; Entscheidungen, Review, Tasks, Agenten-Zugang und Compliance-Kataloge sind geplant.
 toc: ja
 ---
-> **Stand:** Dezember 2026. Alle Funktionen auf dieser Seite sind **geplant** und in der Spezifikation
-> beschrieben, aber noch **nicht verfügbar**. In welcher Phase sie entstehen, zeigt die [Roadmap](roadmap.html).
+> **Stand:** Dezember 2026 – früher Entwicklungsstand, selbst gehostet testbar (`docker compose up`).
+> Abschnitte mit **Verfügbar (Phase 1)** sind umgesetzt und getestet; alles mit **Geplant** ist in der Spezifikation
+> beschrieben, aber noch nicht umgesetzt. In welcher Phase es entsteht, zeigt die [Roadmap](roadmap.html).
 
 SpecHub ordnet Inhalte als **Workspace → Projekt → Specs, Entscheidungen und Pläne**. Jedes Projekt hat einen
 kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederverwendet werden.
 
+## Projekte, Rollen und Anmeldung {#projekte}
+
+**Verfügbar (Phase 1).**
+
+- Projekte mit kurzem Schlüssel, Mitgliedern und Rollen (Admin, Maintainer, Contributor, Reader).
+- Anmeldung per OIDC (Ziel: Microsoft Entra ID). Ein Entwicklungs-Login lässt sich nur in der Entwicklung
+  einschalten; in Produktionskonfiguration verweigert der Server den Start.
+- REST-API unter `/api/v1` mit OpenAPI-Beschreibung für alle Funktionen dieser Phase.
+- Deutsche Web-Oberfläche, vorbereitet für weitere Sprachen.
+
 ## Specs mit unveränderlichen Revisionen {#specs}
 
-*Geplant für Phase 1.*
+**Verfügbar (Phase 1).**
 
 - Stabile ID je Projekt (`SPEC-12`), Titel, Owner, Tags.
 - Feste Abschnitte: Kontext und Problem, Ziele, Nicht-Ziele, Anforderungen, Akzeptanzkriterien,
@@ -21,10 +32,12 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 - Eine freigegebene Revision wird nie verändert. Jeder Änderungsversuch – egal ob über UI, REST oder MCP – wird
   abgelehnt, mit dem Hinweis, wie man eine neue Revision anlegt.
 - Diff zwischen zwei beliebigen Revisionen auf Ebene der Abschnitte und der einzelnen Anforderungen und Kriterien.
+- *Geplant (Phase 3):* Review-Anfragen mit benannten Reviewern, verankerte Kommentare und die vollständige
+  Freigabesperre (siehe [Review](#review)).
 
 ## Anforderungen und Akzeptanzkriterien {#anforderungen}
 
-*Geplant für Phase 1.*
+**Verfügbar (Phase 1).**
 
 - Anforderungen sind eigene Objekte mit stabiler ID (`REQ-12.3`), Priorität Must/Should/Could und Markdown-Text.
   Die ID bleibt über Revisionen gleich, auch wenn sich der Text ändert.
@@ -66,7 +79,8 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 
 ## Audit-Log {#audit}
 
-*Geplant für Phase 3 (Grundlage ab Phase 1).*
+**Verfügbar (Phase 1):** Protokollierung aller schreibenden Vorgänge mit Hash-Kette. *Geplant (Phase 3):* Ansicht,
+Filter, Export und Prüffunktion in der Oberfläche.
 
 - Unveränderliches Protokoll aller schreibenden Vorgänge: wer (Mensch oder Agent, bei Agenten welches Token), was,
   wann, vorher und nachher.
@@ -86,14 +100,14 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 
 ## Agenten-Zugang {#agenten}
 
-*Geplant für Phase 5.* Eigene Agenten-Identitäten mit Token, REST-API mit OpenAPI und MCP-Server mit
+*Geplant für Phase 5.* Der MCP-Server ist bisher nur ein Platzhalter. Eigene Agenten-Identitäten mit Token, REST-API mit OpenAPI und MCP-Server mit
 Kontextpaket – ausführlich auf der Seite [Für Agenten](agenten.html).
 
 ## Markdown-Export und -Import {#markdown}
 
-*Geplant für Phase 1 (Specs) und Phase 2 (Entscheidungen).*
+**Verfügbar (Phase 1) für Specs**, *geplant (Phase 2) für Entscheidungen.*
 
-Jede Spec und jede Entscheidung lässt sich als Markdown-Datei mit YAML-Frontmatter exportieren und verlustfrei
+Jede Spec – und künftig jede Entscheidung – lässt sich als Markdown-Datei mit YAML-Frontmatter exportieren und verlustfrei
 wieder importieren. Das Format beschreibt die Konzeptseite [Markdown-Austauschformat](doku/format.html).
 
 ## Integrationen und Betrieb {#betrieb}
@@ -106,6 +120,19 @@ wieder importieren. Das Format beschreibt die Konzeptseite [Markdown-Austauschfo
 - Betrieb als Container: `docker compose up` soll App, MCP-Server und Datenbank mit Beispieldaten starten.
   Konfiguration nur über Umgebungsvariablen, Health- und Readiness-Endpunkte, strukturierte JSON-Logs ohne
   Spec-Inhalte und ohne Token.
+
+## Compliance-Kataloge {#compliance}
+
+*Geplant für Phase 7 (SPEC-2), nach der Abnahme von SPEC-1.*
+
+- Vorgaben auf **Unternehmensebene**, die über alle Projekte hinweg gelten – zum Beispiel aus Regulierung oder
+  internen Richtlinien.
+- Projekte **abonnieren** Kataloge und ordnen deren Controls ihren eigenen Anforderungen zu
+  (**Statement of Applicability**).
+- Erscheint eine neue Fassung eines Katalogs, werden betroffene Zuordnungen als **veraltet** markiert.
+- Import und Export im Austauschformat **OSCAL**.
+- Vorlagen: **EU AI Act**, **BSI Grundschutz++** (CC BY-SA 4.0) und **NIST**. Für **ISO/IEC 27001 und 42001** nur
+  ein Gerüst mit Control-Nummern und neutralen Kurztiteln, ohne Normtext.
 
 ## Bewusst nicht vorgesehen {#nicht-ziele}
 

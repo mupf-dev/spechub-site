@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roadmap · SpecHub</title>
-<meta name="description" content="Status and phases of SpecHub – phase 0 (specification, decisions, plan) is done, phase 1 is in progress, phases 2 to 6 are planned.">
+<meta name="description" content="Status and phases of SpecHub – phases 0 and 1 are done, phase 2 is next, phases 3 to 7 (including compliance catalogs) are planned.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SpecHub">
 <meta property="og:title" content="Roadmap · SpecHub">
-<meta property="og:description" content="Status and phases of SpecHub – phase 0 (specification, decisions, plan) is done, phase 1 is in progress, phases 2 to 6 are planned.">
+<meta property="og:description" content="Status and phases of SpecHub – phases 0 and 1 are done, phase 2 is next, phases 3 to 7 (including compliance catalogs) are planned.">
 <meta property="og:locale" content="en_US">
 <meta name="theme-color" content="#0e1115">
 <link rel="canonical" href="../en/roadmap.html">
@@ -38,25 +38,28 @@
   </div>
 </header>
 <main id="inhalt" tabindex="-1">
-<header class="page-head"><div class="wrap"><p class="eyebrow">Spec-Driven Development</p><h1>Roadmap</h1><p class="lead">Status and phases of SpecHub – phase 0 (specification, decisions, plan) is done, phase 1 is in progress, phases 2 to 6 are planned.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#phase-0">Phase 0 – specification, decisions, plan</a></li><li><a href="#phase-1">Phase 1 – skeleton, data model, sign-in, specs</a></li><li><a href="#phase-2">Phase 2 – decisions, links, traceability, search</a></li><li><a href="#phase-3">Phase 3 – review and approval, questions, audit log</a></li><li><a href="#phase-4">Phase 4 – plans, tasks, stale marking, coverage</a></li><li><a href="#phase-5">Phase 5 – agents, REST API, OpenAPI, MCP, context bundle</a></li><li><a href="#phase-6">Phase 6 – webhooks, operations, sample data, hardening</a></li><li><a href="#acceptance">Acceptance</a></li></ol></nav><div class="content"><article class="doc"><p>SpecHub is built <strong>in phases</strong>. Each phase is meant to run and be tested before the next one starts. The project works spec-driven itself: specification, decisions and plan live in the <a href="https://github.com/mupf-dev/spechub" rel="noopener">repository</a> and will finally be imported into SpecHub as sample data.</p>
-<blockquote><p><strong>Status:</strong> December 2026. There is <strong>no usable release yet</strong>. No dates are given on purpose.</p></blockquote>
+<header class="page-head"><div class="wrap"><p class="eyebrow">Spec-Driven Development</p><h1>Roadmap</h1><p class="lead">Status and phases of SpecHub – phases 0 and 1 are done, phase 2 is next, phases 3 to 7 (including compliance catalogs) are planned.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#phase-0">Phase 0 – specification, decisions, plan</a></li><li><a href="#phase-1">Phase 1 – skeleton, data model, sign-in, specs</a></li><li><a href="#phase-2">Phase 2 – decisions, links, traceability, search</a></li><li><a href="#phase-3">Phase 3 – review and approval, questions, audit log</a></li><li><a href="#phase-4">Phase 4 – plans, tasks, stale marking, coverage</a></li><li><a href="#phase-5">Phase 5 – agents, REST API, OpenAPI, MCP, context bundle</a></li><li><a href="#phase-6">Phase 6 – webhooks, operations, sample data, hardening</a></li><li><a href="#phase-7">Phase 7 – compliance catalogs</a></li><li><a href="#acceptance">Acceptance</a></li></ol></nav><div class="content"><article class="doc"><p>SpecHub is built <strong>in phases</strong>. Each phase is meant to run and be tested before the next one starts. The project works spec-driven itself: specification, decisions and plan live in the <a href="https://github.com/mupf-dev/spechub" rel="noopener">repository</a> and will finally be imported into SpecHub as sample data.</p>
+<blockquote><p><strong>Status:</strong> December 2026. Early development stage, testable self-hosted (<code>docker compose up</code>). No dates are given on purpose.</p></blockquote>
 <ol class="rm-phases" aria-label="Phases of SpecHub" style="counter-reset: rmp -1">
 <li class="done"><span class="n">Phase</span><strong>Spec, decisions, plan</strong><span class="status-ok">Done</span><p>Specification with 27 requirements, 16 ADRs, plan with tasks per requirement.</p></li>
-<li class="run"><span class="n">Phase</span><strong>Skeleton and specs</strong><span class="status-run">In progress</span><p>Data model, sign-in, projects, specs with revisions, Markdown export/import.</p></li>
-<li><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-plan">Planned</span><p>ADRs, links, search, external references.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Skeleton and specs</strong><span class="status-ok">Done</span><p>Data model, sign-in, projects, specs with revisions, Markdown export/import, audit log; 173 tests.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-run">Next</span><p>ADRs, links, search, external references.</p></li>
 <li><span class="n">Phase</span><strong>Review and audit</strong><span class="status-plan">Planned</span><p>Review and approval, open questions, audit log.</p></li>
 <li><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-plan">Planned</span><p>Tasks, stale marking, coverage view.</p></li>
 <li><span class="n">Phase</span><strong>Agent access</strong><span class="status-plan">Planned</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
 <li><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-plan">Planned</span><p>Webhooks, operations docs, sample data, hardening, acceptance test.</p></li>
+<li><span class="n">Phase</span><strong>Compliance catalogs</strong><span class="status-plan">Planned</span><p>Organisation-wide requirements, statement of applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 <h2 id="phase-0">Phase 0 – specification, decisions, plan<a class="anchor" href="#phase-0" aria-label="Link to this section">#</a></h2>
 <p>&lt;span class="status-ok"&gt;Done&lt;/span&gt;</p>
-<ul><li>The specification <strong>SPEC-1</strong> derives goals, non-goals, 27 requirements with acceptance criteria and constraints from the product brief – in the same Markdown format SpecHub will later export.</li><li><strong>16 architecture decisions</strong> (ADR-1 to ADR-16) record open technical questions and assumptions; an overview is on <a href="docs/architecture.html">Architecture decisions</a>.</li><li>The <strong>plan</strong> assigns tasks to each phase, each referencing requirement IDs.</li></ul>
+<ul><li>The specification <strong>SPEC-1</strong> derives goals, non-goals, 27 requirements with acceptance criteria and constraints from the product brief – in the same Markdown format SpecHub will later export.</li><li><strong>16 architecture decisions</strong> (ADR-1 to ADR-16; now 19) record open technical questions and assumptions; an overview is on <a href="docs/architecture.html">Architecture decisions</a>.</li><li>The <strong>plan</strong> assigns tasks to each phase, each referencing requirement IDs.</li></ul>
 <h2 id="phase-1">Phase 1 – skeleton, data model, sign-in, specs<a class="anchor" href="#phase-1" aria-label="Link to this section">#</a></h2>
-<p>&lt;span class="status-run"&gt;In progress&lt;/span&gt;</p>
-<ul><li>Repository skeleton, configuration via environment variables, JSON logs, health and readiness endpoints</li><li>Database schema with versioned migrations</li><li>Actor model, permission matrix and a uniform error model</li><li>OIDC sign-in, sessions, a guarded development login</li><li>Projects with members and roles</li><li>Specs with drafts, revisions, statuses and stable IDs; diff between revisions</li><li>Markdown format for specs and ADRs with round-trip tests, export and import</li><li>First web UI: sign-in, projects, spec list and detail, editor with preview, diff view</li><li>Audit entries for all writes of this phase</li></ul>
+<p>&lt;span class="status-ok"&gt;Done&lt;/span&gt;</p>
+<p>All tasks of the phase are done; 173 automated tests run against a real PostgreSQL database. <code>docker compose up</code> starts the application with its database. Implemented:</p>
+<ul><li>Repository skeleton, configuration via environment variables, JSON logs, health and readiness endpoints</li><li>Database schema with versioned migrations</li><li>Actor model, permission matrix and a uniform error model</li><li>OIDC sign-in, sessions, a guarded development login</li><li>Projects with members and roles</li><li>Specs with drafts, revisions, statuses and stable IDs; diff between revisions</li><li>Markdown format for specs and ADRs with round-trip tests, export and import</li><li>First web UI: sign-in, projects, spec list and detail, editor with preview, diff view</li><li>Audit entries for all writes of this phase, with hash chain</li><li>REST API with OpenAPI description for all features of this phase</li></ul>
+<p>The MCP server is only a placeholder in this phase.</p>
 <h2 id="phase-2">Phase 2 – decisions, links, traceability, search<a class="anchor" href="#phase-2" aria-label="Link to this section">#</a></h2>
-<p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
+<p>&lt;span class="status-run"&gt;Next&lt;/span&gt;</p>
 <p>ADR life cycle with options, superseding and origin; links between decisions, specs and requirements in both directions; ADR export and import; full-text search; external references on specs.</p>
 <h2 id="phase-3">Phase 3 – review and approval, questions, audit log<a class="anchor" href="#phase-3" aria-label="Link to this section">#</a></h2>
 <p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
@@ -70,6 +73,10 @@
 <h2 id="phase-6">Phase 6 – webhooks, operations, sample data, hardening<a class="anchor" href="#phase-6" aria-label="Link to this section">#</a></h2>
 <p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
 <p>Signed webhooks with retry and delivery log, adapter interface, operations documentation (configuration, OIDC with Entra ID, backup, roles), import of SpecHub's own spec and ADRs as sample data, hardening (rate limits, security headers, log redaction, dependency audit) and an automated acceptance test on a fresh installation.</p>
+<h2 id="phase-7">Phase 7 – compliance catalogs<a class="anchor" href="#phase-7" aria-label="Link to this section">#</a></h2>
+<p>&lt;span class="status-plan"&gt;Planned&lt;/span&gt;</p>
+<p>Described in the second specification <strong>SPEC-2</strong>, to be built only after acceptance of SPEC-1:</p>
+<ul><li>Requirements at <strong>organisation level</strong> that apply across projects (workspace level, ADR-17).</li><li>Projects <strong>subscribe</strong> to catalogs in an approved edition and map their controls to their requirements (<strong>statement of applicability</strong>).</li><li>New editions of a catalog lead to a <strong>“stale”</strong> notice on the affected mappings.</li><li><strong>OSCAL</strong> as exchange format for import and export (ADR-18).</li><li>Templates for the <strong>EU AI Act</strong>, <strong>BSI Grundschutz++</strong> (CC BY-SA 4.0) and <strong>NIST</strong>. For <strong>ISO/IEC 27001 and 42001</strong> only a skeleton without normative text; users add the wording from their own licensed copy (ADR-19).</li></ul>
 <h2 id="acceptance">Acceptance<a class="anchor" href="#acceptance" aria-label="Link to this section">#</a></h2>
 <p>SpecHub is done when a nine-step flow runs on a fresh installation with <code>docker compose up</code>: create a spec and submit it for review, comment and approve (not by the author), a plan with a coverage gap, an agent works on a task via MCP, the agent's approval attempt is refused, a human accepts the decision, a new revision marks the affected task stale, the audit log shows every step with the right actor, and export plus import yield identical content.</p></article></div></div>
 </main>

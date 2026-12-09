@@ -6,7 +6,7 @@ order: 30
 quelle: SPEC-1, ADR-1
 de: format
 ---
-> Concept – planned, not yet implemented. SpecHub's own specification is already written in this format.
+> Status: export and import of specs are implemented since phase 1; decisions follow in phase 2. SpecHub's own specification is already written in this format.
 
 ## Principle
 

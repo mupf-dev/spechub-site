@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Status and phases of SpecHub – phase 0 (specification, decisions, plan) is done, phase 1 is in progress, phases 2 to 6 are planned.
+summary: Status and phases of SpecHub – phases 0 and 1 are done, phase 2 is next, phases 3 to 7 (including compliance catalogs) are planned.
 toc: ja
 de: roadmap
 ---
@@ -8,17 +8,19 @@ SpecHub is built **in phases**. Each phase is meant to run and be tested before 
 works spec-driven itself: specification, decisions and plan live in the
 [repository](https://github.com/mupf-dev/spechub) and will finally be imported into SpecHub as sample data.
 
-> **Status:** December 2026. There is **no usable release yet**. No dates are given on purpose.
+> **Status:** December 2026. Early development stage, testable self-hosted (`docker compose up`). No dates are
+> given on purpose.
 
 ::: html
 <ol class="rm-phases" aria-label="Phases of SpecHub" style="counter-reset: rmp -1">
 <li class="done"><span class="n">Phase</span><strong>Spec, decisions, plan</strong><span class="status-ok">Done</span><p>Specification with 27 requirements, 16 ADRs, plan with tasks per requirement.</p></li>
-<li class="run"><span class="n">Phase</span><strong>Skeleton and specs</strong><span class="status-run">In progress</span><p>Data model, sign-in, projects, specs with revisions, Markdown export/import.</p></li>
-<li><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-plan">Planned</span><p>ADRs, links, search, external references.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Skeleton and specs</strong><span class="status-ok">Done</span><p>Data model, sign-in, projects, specs with revisions, Markdown export/import, audit log; 173 tests.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-run">Next</span><p>ADRs, links, search, external references.</p></li>
 <li><span class="n">Phase</span><strong>Review and audit</strong><span class="status-plan">Planned</span><p>Review and approval, open questions, audit log.</p></li>
 <li><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-plan">Planned</span><p>Tasks, stale marking, coverage view.</p></li>
 <li><span class="n">Phase</span><strong>Agent access</strong><span class="status-plan">Planned</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
 <li><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-plan">Planned</span><p>Webhooks, operations docs, sample data, hardening, acceptance test.</p></li>
+<li><span class="n">Phase</span><strong>Compliance catalogs</strong><span class="status-plan">Planned</span><p>Organisation-wide requirements, statement of applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 :::
 
@@ -28,13 +30,16 @@ works spec-driven itself: specification, decisions and plan live in the
 
 - The specification **SPEC-1** derives goals, non-goals, 27 requirements with acceptance criteria and constraints from
   the product brief – in the same Markdown format SpecHub will later export.
-- **16 architecture decisions** (ADR-1 to ADR-16) record open technical questions and assumptions; an overview is on
+- **16 architecture decisions** (ADR-1 to ADR-16; now 19) record open technical questions and assumptions; an overview is on
   [Architecture decisions](docs/architecture.html).
 - The **plan** assigns tasks to each phase, each referencing requirement IDs.
 
 ## Phase 1 – skeleton, data model, sign-in, specs {#phase-1}
 
-<span class="status-run">In progress</span>
+<span class="status-ok">Done</span>
+
+All tasks of the phase are done; 173 automated tests run against a real PostgreSQL database. `docker compose up`
+starts the application with its database. Implemented:
 
 - Repository skeleton, configuration via environment variables, JSON logs, health and readiness endpoints
 - Database schema with versioned migrations
@@ -44,11 +49,14 @@ works spec-driven itself: specification, decisions and plan live in the
 - Specs with drafts, revisions, statuses and stable IDs; diff between revisions
 - Markdown format for specs and ADRs with round-trip tests, export and import
 - First web UI: sign-in, projects, spec list and detail, editor with preview, diff view
-- Audit entries for all writes of this phase
+- Audit entries for all writes of this phase, with hash chain
+- REST API with OpenAPI description for all features of this phase
+
+The MCP server is only a placeholder in this phase.
 
 ## Phase 2 – decisions, links, traceability, search {#phase-2}
 
-<span class="status-plan">Planned</span>
+<span class="status-run">Next</span>
 
 ADR life cycle with options, superseding and origin; links between decisions, specs and requirements in both
 directions; ADR export and import; full-text search; external references on specs.
@@ -82,6 +90,20 @@ error messages, and the context bundle in service, REST, MCP and UI. Details: [F
 Signed webhooks with retry and delivery log, adapter interface, operations documentation (configuration, OIDC with
 Entra ID, backup, roles), import of SpecHub's own spec and ADRs as sample data, hardening (rate limits, security
 headers, log redaction, dependency audit) and an automated acceptance test on a fresh installation.
+
+## Phase 7 – compliance catalogs {#phase-7}
+
+<span class="status-plan">Planned</span>
+
+Described in the second specification **SPEC-2**, to be built only after acceptance of SPEC-1:
+
+- Requirements at **organisation level** that apply across projects (workspace level, ADR-17).
+- Projects **subscribe** to catalogs in an approved edition and map their controls to their requirements
+  (**statement of applicability**).
+- New editions of a catalog lead to a **“stale”** notice on the affected mappings.
+- **OSCAL** as exchange format for import and export (ADR-18).
+- Templates for the **EU AI Act**, **BSI Grundschutz++** (CC BY-SA 4.0) and **NIST**. For **ISO/IEC 27001 and
+  42001** only a skeleton without normative text; users add the wording from their own licensed copy (ADR-19).
 
 ## Acceptance {#acceptance}
 

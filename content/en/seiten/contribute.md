@@ -6,11 +6,11 @@ de: mitmachen
 ---
 ## Contribute {#contribute}
 
-SpecHub is at an early stage. Specification, architecture decisions and plan are public in the
+SpecHub is at an early development stage and testable self-hosted. Specification, architecture decisions and plan are public in the
 [repository on GitHub](https://github.com/mupf-dev/spechub) – and that is where feedback is most valuable right now:
 
 - **Specification:** `docs/specs/SPEC-1-spechub.md` – goals, non-goals, requirements and acceptance criteria
-- **Decisions:** `docs/decisions/` – ADR-1 to ADR-16, most of them still `Proposed`
+- **Decisions:** `docs/decisions/` – ADR-1 to ADR-19, most of them still `Proposed`
 - **Plan:** `docs/plan.md` – phases and tasks referencing the requirements
 
 Questions, objections and suggestions are welcome as issues in the repository. Code, comments, commits and technical

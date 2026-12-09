@@ -5,7 +5,7 @@ group: konzept
 order: 10
 quelle: SPEC-1, ADR-7, ADR-10, ADR-15
 ---
-> Konzept – geplant, noch nicht umgesetzt.
+> Stand: IDs, Revisionen und Diff sind seit Phase 1 umgesetzt; die Veraltet-Markierung ist geplant (Phase 4).
 
 ## Aufbau
 

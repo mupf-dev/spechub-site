@@ -1,23 +1,25 @@
 ---
 title: Roadmap
-summary: Stand und Phasen von SpecHub – Phase 0 (Spezifikation, Entscheidungen, Plan) ist abgeschlossen, Phase 1 läuft, Phasen 2 bis 6 sind geplant.
+summary: Stand und Phasen von SpecHub – Phasen 0 und 1 sind abgeschlossen, Phase 2 ist die nächste, Phasen 3 bis 7 (inklusive Compliance-Katalogen) sind geplant.
 toc: ja
 ---
 SpecHub entsteht **in Phasen**. Jede Phase soll lauffähig und getestet sein, bevor die nächste beginnt. Das Projekt
 arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen im
 [Repository](https://github.com/mupf-dev/spechub) und werden am Ende als Beispieldaten in SpecHub importiert.
 
-> **Stand:** Dezember 2026. Es gibt noch **keine nutzbare Version**. Termine werden bewusst nicht genannt.
+> **Stand:** Dezember 2026. Früher Entwicklungsstand, selbst gehostet testbar (`docker compose up`). Termine werden
+> bewusst nicht genannt.
 
 ::: html
 <ol class="rm-phases" aria-label="Phasen von SpecHub" style="counter-reset: rmp -1">
 <li class="done"><span class="n">Phase</span><strong>Spec, Entscheidungen, Plan</strong><span class="status-ok">Abgeschlossen</span><p>Spezifikation mit 27 Anforderungen, 16 ADRs, Plan mit Tasks je Anforderung.</p></li>
-<li class="run"><span class="n">Phase</span><strong>Grundgerüst und Specs</strong><span class="status-run">In Arbeit</span><p>Datenmodell, Anmeldung, Projekte, Specs mit Revisionen, Markdown-Export/-Import.</p></li>
-<li><span class="n">Phase</span><strong>Entscheidungen und Rückverfolgbarkeit</strong><span class="status-plan">Geplant</span><p>ADRs, Verknüpfungen, Suche, externe Verweise.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Grundgerüst und Specs</strong><span class="status-ok">Abgeschlossen</span><p>Datenmodell, Anmeldung, Projekte, Specs mit Revisionen, Markdown-Export/-Import, Audit-Log; 173 Tests.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Entscheidungen und Rückverfolgbarkeit</strong><span class="status-run">Als Nächstes</span><p>ADRs, Verknüpfungen, Suche, externe Verweise.</p></li>
 <li><span class="n">Phase</span><strong>Review und Audit</strong><span class="status-plan">Geplant</span><p>Review und Freigabe, offene Fragen, Audit-Log.</p></li>
 <li><span class="n">Phase</span><strong>Pläne und Tasks</strong><span class="status-plan">Geplant</span><p>Tasks, Veraltet-Markierung, Abdeckungsansicht.</p></li>
 <li><span class="n">Phase</span><strong>Agenten-Zugang</strong><span class="status-plan">Geplant</span><p>Agenten-Identitäten, REST-API mit OpenAPI, MCP-Server, Kontextpaket.</p></li>
 <li><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-plan">Geplant</span><p>Webhooks, Betriebsdoku, Beispieldaten, Härtung, Abnahmetest.</p></li>
+<li><span class="n">Phase</span><strong>Compliance-Kataloge</strong><span class="status-plan">Geplant</span><p>Unternehmensweite Vorgaben, Statement of Applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 :::
 
@@ -27,13 +29,16 @@ arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen
 
 - Die Spezifikation **SPEC-1** leitet Ziele, Nicht-Ziele, 27 Anforderungen mit Akzeptanzkriterien und
   Randbedingungen aus dem Produktauftrag ab – im selben Markdown-Format, das SpecHub später exportiert.
-- **16 Architekturentscheidungen** (ADR-1 bis ADR-16) halten offene Technikfragen und Annahmen fest; eine Übersicht
+- **16 Architekturentscheidungen** (ADR-1 bis ADR-16; inzwischen 19) halten offene Technikfragen und Annahmen fest; eine Übersicht
   steht unter [Architekturentscheidungen](doku/architektur.html).
 - Der **Plan** ordnet jeder Phase Tasks zu, die auf Anforderungs-IDs verweisen.
 
 ## Phase 1 – Grundgerüst, Datenmodell, Anmeldung, Specs {#phase-1}
 
-<span class="status-run">In Arbeit</span>
+<span class="status-ok">Abgeschlossen</span>
+
+Alle Tasks der Phase sind erledigt, 173 automatisierte Tests laufen gegen eine echte PostgreSQL-Datenbank.
+`docker compose up` startet die Anwendung mit Datenbank. Umgesetzt:
 
 - Repository-Gerüst, Konfiguration über Umgebungsvariablen, JSON-Logs, Health- und Readiness-Endpunkte
 - Datenbankschema mit versionierten Migrationen
@@ -43,11 +48,14 @@ arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen
 - Specs mit Entwürfen, Revisionen, Status und stabilen IDs; Diff zwischen Revisionen
 - Markdown-Format für Specs und ADRs mit Round-Trip-Tests, Export und Import
 - Erste Web-Oberfläche: Anmeldung, Projekte, Spec-Liste und -Ansicht, Editor mit Vorschau, Diff-Ansicht
-- Audit-Einträge für alle schreibenden Vorgänge dieser Phase
+- Audit-Einträge für alle schreibenden Vorgänge dieser Phase, mit Hash-Kette
+- REST-API mit OpenAPI-Beschreibung für alle Funktionen dieser Phase
+
+Der MCP-Server ist in dieser Phase nur ein Platzhalter.
 
 ## Phase 2 – Entscheidungen, Verknüpfungen, Rückverfolgbarkeit, Suche {#phase-2}
 
-<span class="status-plan">Geplant</span>
+<span class="status-run">Als Nächstes</span>
 
 ADR-Lebenszyklus mit Optionen, Ablösung und Herkunft; Verknüpfungen zwischen Entscheidungen, Specs und Anforderungen
 in beide Richtungen; ADR-Export und -Import; Volltextsuche; externe Verweise an Specs.
@@ -83,6 +91,20 @@ Signierte Webhooks mit Wiederholung und Zustellprotokoll, Adapter-Schnittstelle,
 OIDC mit Entra ID, Backup, Rollen), Import der eigenen Spec und ADRs als Beispieldaten, Härtung (Rate Limits,
 Security-Header, Log-Schwärzung, Abhängigkeitsprüfung) und ein automatisierter Abnahmetest auf einer frischen
 Installation.
+
+## Phase 7 – Compliance-Kataloge {#phase-7}
+
+<span class="status-plan">Geplant</span>
+
+Beschrieben in der zweiten Spezifikation **SPEC-2**, umgesetzt erst nach der Abnahme von SPEC-1:
+
+- Vorgaben auf **Unternehmensebene**, die über Projekte hinweg gelten (Workspace-Ebene, ADR-17).
+- Projekte **abonnieren** Kataloge in einer freigegebenen Fassung und ordnen deren Controls ihren Anforderungen zu
+  (**Statement of Applicability**).
+- Neue Fassungen eines Katalogs führen zum Hinweis **„veraltet“** bei den betroffenen Zuordnungen.
+- **OSCAL** als Austauschformat für Import und Export (ADR-18).
+- Vorlagen für **EU AI Act**, **BSI Grundschutz++** (CC BY-SA 4.0) und **NIST**. Für **ISO/IEC 27001 und 42001**
+  nur ein Gerüst ohne Normtext; den Wortlaut ergänzen Nutzer aus ihrer eigenen lizenzierten Ausgabe (ADR-19).
 
 ## Abnahme {#abnahme}
 

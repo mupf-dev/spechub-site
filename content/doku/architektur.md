@@ -1,9 +1,9 @@
 ---
 title: Architekturentscheidungen
-summary: Übersicht über die 16 ADRs von SpecHub – Technik-Stack, Datenhaltung, Anmeldung, Revisionen, Rechte, Audit, MCP, Integrationen und API-Konventionen.
+summary: Übersicht über die 19 ADRs von SpecHub – Technik-Stack, Datenhaltung, Anmeldung, Revisionen, Rechte, Audit, MCP, Integrationen, API-Konventionen und Compliance-Kataloge.
 group: technik
 order: 10
-quelle: ADR-1 bis ADR-16
+quelle: ADR-1 bis ADR-19
 ---
 > Die meisten Entscheidungen stehen noch im Status `Proposed`: Es sind begründete Annahmen, die vor bzw. während der
 > Umsetzung bestätigt werden. Volltexte: `docs/decisions/` im [Repository](https://github.com/mupf-dev/spechub).
@@ -34,6 +34,9 @@ eigener Einstiegspunkt auf. Ein Container-Image, zwei Befehle; PostgreSQL ist di
 | 14 | Eigenständiges Produkt | eigenes Repository; bewährte Ideen werden übernommen, kein fremder Code | Accepted |
 | 15 | Veraltet-Regeln | wann Pläne und Tasks veralten und wie sie nachgezogen werden (Annahme) | Proposed |
 | 16 | API-Konventionen | RFC 9457 mit `code` und `hint`, Cursor-Paginierung, ETag/`If-Match` | Proposed |
+| 17 | Compliance-Kataloge | Kataloge auf Workspace-Ebene, Projekte abonnieren eine freigegebene Fassung und ordnen Controls ihren Anforderungen zu; neue Rolle Compliance-Manager | Proposed |
+| 18 | Katalog-Austausch | OSCAL-JSON für Import und Export von Katalogen und Anwendbarkeit, dazu Markdown für Reviews | Proposed |
+| 19 | Lizenzen der Kataloginhalte | nur weitergebbare Inhalte (EU AI Act, BSI Grundschutz++ unter CC BY-SA 4.0, NIST) mit Quellenangabe; für ISO/IEC 27001 und 42001 nur Gerüste ohne Normtext | Proposed |
 
 ## Randbedingungen
 

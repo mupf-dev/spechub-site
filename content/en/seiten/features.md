@@ -1,18 +1,29 @@
 ---
 title: Features
-summary: What SpecHub is meant to do – specs with revisions, requirements with stable IDs, decisions, plans and tasks, review and approval, audit log, traceability and Markdown exchange. All planned, not yet available.
+summary: What SpecHub does and is meant to do – available since phase 1 are specs with immutable revisions, stable IDs, diff, Markdown export/import, audit log, OIDC and REST API; decisions, review, tasks, agent access and compliance catalogs are planned.
 toc: ja
 de: funktionen
 ---
-> **Status:** December 2026. Every feature on this page is **planned** and described in the specification, but
-> **not yet available**. The [roadmap](roadmap.html) shows in which phase it is built.
+> **Status:** December 2026 – early development stage, testable self-hosted (`docker compose up`). Sections marked
+> **Available (phase 1)** are implemented and tested; everything marked **Planned** is described in the specification
+> but not implemented yet. The [roadmap](roadmap.html) shows in which phase it is built.
 
 SpecHub organises content as **workspace → project → specs, decisions and plans**. Every project has a short key,
 and all objects get stable, readable IDs that are never reused.
 
+## Projects, roles and sign-in {#projects}
+
+**Available (phase 1).**
+
+- Projects with a short key, members and roles (Admin, Maintainer, Contributor, Reader).
+- OIDC sign-in (target: Microsoft Entra ID). A development login can only be enabled in development; in production
+  configuration the server refuses to start.
+- REST API under `/api/v1` with an OpenAPI description for all features of this phase.
+- German web UI, prepared for further languages.
+
 ## Specs with immutable revisions {#specs}
 
-*Planned for phase 1.*
+**Available (phase 1).**
 
 - Stable per-project ID (`SPEC-12`), title, owner, tags.
 - Fixed sections: context and problem, goals, non-goals, requirements, acceptance criteria, constraints (technical,
@@ -22,10 +33,12 @@ and all objects get stable, readable IDs that are never reused.
 - An approved revision is never modified. Any attempt to change it – via UI, REST or MCP – is rejected with a hint on
   how to create a new revision.
 - Diff between any two revisions at the level of sections and of individual requirements and criteria.
+- *Planned (phase 3):* review requests with named reviewers, anchored comments and the complete approval gate (see
+  [Review](#review)).
 
 ## Requirements and acceptance criteria {#requirements}
 
-*Planned for phase 1.*
+**Available (phase 1).**
 
 - Requirements are objects of their own with a stable ID (`REQ-12.3`), priority Must/Should/Could and Markdown
   text. The ID stays the same across revisions even when the text changes.
@@ -65,7 +78,8 @@ and all objects get stable, readable IDs that are never reused.
 
 ## Audit log {#audit}
 
-*Planned for phase 3 (foundation from phase 1).*
+**Available (phase 1):** recording of every write with a hash chain. *Planned (phase 3):* view, filters, export and
+verification in the UI.
 
 - Immutable record of every write: who (human or agent, for agents which token), what, when, before and after.
 - Viewable per object in the UI, filterable per project and exportable as CSV or JSON.
@@ -84,14 +98,14 @@ and all objects get stable, readable IDs that are never reused.
 
 ## Agent access {#agents}
 
-*Planned for phase 5.* Separate agent identities with tokens, a REST API with OpenAPI and an MCP server with the
+*Planned for phase 5.* The MCP server is only a placeholder so far. Separate agent identities with tokens, a REST API with OpenAPI and an MCP server with the
 context bundle – described in detail on [For agents](agents.html).
 
 ## Markdown export and import {#markdown}
 
-*Planned for phase 1 (specs) and phase 2 (decisions).*
+**Available (phase 1) for specs**, *planned (phase 2) for decisions.*
 
-Every spec and every decision can be exported as a Markdown file with YAML front matter and imported again without
+Every spec – and later every decision – can be exported as a Markdown file with YAML front matter and imported again without
 loss. The format is described on the concept page [Markdown exchange format](docs/format.html).
 
 ## Integrations and operations {#operations}
@@ -104,6 +118,19 @@ loss. The format is described on the concept page [Markdown exchange format](doc
 - Runs as containers: `docker compose up` is meant to start app, MCP server and database with sample data.
   Configuration via environment variables only, health and readiness endpoints, structured JSON logs without spec
   content or tokens.
+
+## Compliance catalogs {#compliance}
+
+*Planned for phase 7 (SPEC-2), after acceptance of SPEC-1.*
+
+- Requirements at **organisation level** that apply across all projects – for example from regulation or internal
+  policies.
+- Projects **subscribe** to catalogs and map their controls to their own requirements (**statement of
+  applicability**).
+- When a new edition of a catalog appears, affected mappings are marked **stale**.
+- Import and export in the **OSCAL** exchange format.
+- Templates: **EU AI Act**, **BSI Grundschutz++** (CC BY-SA 4.0) and **NIST**. For **ISO/IEC 27001 and 42001** only a
+  skeleton with control numbers and neutral short titles, without normative text.
 
 ## Deliberately out of scope {#non-goals}
 
