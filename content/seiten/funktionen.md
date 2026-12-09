@@ -145,6 +145,8 @@ wieder importieren. Das Format beschreibt die Konzeptseite [Markdown-Austauschfo
 - **Betrieb als Container:** `docker compose up` startet App, MCP-Server und Datenbank. Konfiguration nur über
   Umgebungsvariablen, Health- und Readiness-Endpunkte, strukturierte JSON-Logs ohne Spec-Inhalte und ohne Token.
   Eine Betriebsdokumentation liegt im Repository.
+- **Beispieldaten:** Mit `SEED_SAMPLE_DATA=true` importiert der erste Start die eigenen Specs und ADRs von SpecHub ins
+  Projekt `SPECHUB`; der Abnahmetest prüft, dass sie byte-gleich wieder exportiert werden.
 
 ## Compliance-Kataloge {#compliance}
 

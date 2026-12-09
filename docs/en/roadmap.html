@@ -47,7 +47,7 @@
 <li class="done"><span class="n">Phase</span><strong>Review and audit</strong><span class="status-ok">Done</span><p>Review and approval, open questions, audit log.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-ok">Done</span><p>Tasks, stale marking, coverage view.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Agent access</strong><span class="status-ok">Done</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
-<li class="done"><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-ok">Done</span><p>Webhooks, adapter interface, hardening, operations docs.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-ok">Done</span><p>Webhooks, adapter interface, sample data, hardening, operations docs.</p></li>
 <li class="next"><span class="n">Phase</span><strong>Compliance catalogs</strong><span class="status-run">Next</span><p>Organisation-wide requirements, statement of applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 <h2 id="phase-0">Phase 0 – specification, decisions, plan<a class="anchor" href="#phase-0" aria-label="Link to this section">#</a></h2>
@@ -81,7 +81,7 @@
 <p>Chips with title and status, preview cards, a fixed “Links” panel per requirement, ADR and task, “affects” and “impact” on the ADR page, jump by key in search.</p>
 <h2 id="phase-6">Phase 6 – webhooks, operations, hardening<a class="anchor" href="#phase-6" aria-label="Link to this section">#</a></h2>
 <p>&lt;span class="status-ok"&gt;Done&lt;/span&gt;</p>
-<p>Signed webhooks (HMAC-SHA256) with retries for up to 24 hours, configurable per project; adapter interface without adapters; hardening with CSP, HSTS, rate limits and protection against webhook calls into the internal network; operations documentation.</p>
+<p>Signed webhooks (HMAC-SHA256) with retries for up to 24 hours, configurable per project; adapter interface without adapters; hardening with CSP, HSTS, rate limits and protection against webhook calls into the internal network; operations documentation; sample data: with <code>SEED_SAMPLE_DATA=true</code> the first start imports SpecHub's own specs (2) and decisions (20 ADRs) into the project <code>SPECHUB</code>, and the acceptance test checks that they are exported again byte for byte.</p>
 <p>After phase 6, 586 automated tests run, plus 101 web UI tests. The nine-step acceptance flow of the brief runs automatically on a fresh <code>docker compose up</code> installation, complemented by a click-through check of the UI in a browser.</p>
 <h2 id="phase-7">Phase 7 – compliance catalogs<a class="anchor" href="#phase-7" aria-label="Link to this section">#</a></h2>
 <p>&lt;span class="status-run"&gt;Next&lt;/span&gt;</p>

@@ -143,6 +143,8 @@ loss. The format is described on the concept page [Markdown exchange format](doc
 - **Runs as containers:** `docker compose up` starts app, MCP server and database. Configuration via environment
   variables only, health and readiness endpoints, structured JSON logs without spec content or tokens. Operations
   documentation is in the repository.
+- **Sample data:** with `SEED_SAMPLE_DATA=true` the first start imports SpecHub's own specs and ADRs into the project
+  `SPECHUB`; the acceptance test checks that they are exported again byte for byte.
 
 ## Compliance catalogs {#compliance}
 

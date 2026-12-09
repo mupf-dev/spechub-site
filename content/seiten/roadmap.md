@@ -18,7 +18,7 @@ arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen
 <li class="done"><span class="n">Phase</span><strong>Review und Audit</strong><span class="status-ok">Abgeschlossen</span><p>Review und Freigabe, offene Fragen, Audit-Log.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Pläne und Tasks</strong><span class="status-ok">Abgeschlossen</span><p>Tasks, Veraltet-Markierung, Abdeckungsansicht.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Agenten-Zugang</strong><span class="status-ok">Abgeschlossen</span><p>Agenten-Identitäten, REST-API mit OpenAPI, MCP-Server, Kontextpaket.</p></li>
-<li class="done"><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-ok">Abgeschlossen</span><p>Webhooks, Adapter-Schnittstelle, Härtung, Betriebsdoku.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-ok">Abgeschlossen</span><p>Webhooks, Adapter-Schnittstelle, Beispieldaten, Härtung, Betriebsdoku.</p></li>
 <li class="next"><span class="n">Phase</span><strong>Compliance-Kataloge</strong><span class="status-run">Als Nächstes</span><p>Unternehmensweite Vorgaben, Statement of Applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 :::
@@ -111,7 +111,9 @@ und „Auswirkung“ auf der ADR-Seite, Sprung per Kürzel in der Suche.
 
 Signierte Webhooks (HMAC-SHA256) mit Wiederholung bis 24 Stunden, je Projekt konfigurierbar; Adapter-Schnittstelle
 ohne Adapter; Härtung mit CSP, HSTS, Ratenlimits und Schutz vor Webhook-Aufrufen ins interne Netz;
-Betriebsdokumentation.
+Betriebsdokumentation; Beispieldaten: Mit `SEED_SAMPLE_DATA=true` importiert der erste Start die eigenen Specs (2) und
+Entscheidungen (20 ADRs) ins Projekt `SPECHUB`, und der Abnahmetest prüft, dass sie byte-gleich wieder exportiert
+werden.
 
 Nach Phase 6 laufen 586 automatisierte Tests, dazu 101 Tests der Web-Oberfläche. Der neunstufige Abnahmeablauf des
 Auftrags läuft automatisiert auf einer frischen `docker compose up`-Installation durch, ergänzt um eine Klickprüfung
