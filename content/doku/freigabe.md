@@ -5,8 +5,8 @@ group: konzept
 order: 20
 quelle: SPEC-1, ADR-6, ADR-8, ADR-9
 ---
-> Stand: Akteure, Rollen, OIDC-Anmeldung und das Audit-Log mit Hash-Kette sind seit Phase 1 umgesetzt; Agenten-Token
-> (Phase 5), die vollständige Freigabesperre und die Audit-Ansicht (Phase 3) sind geplant.
+> Stand: Akteure, Rollen, OIDC-Anmeldung, Freigabesperre und das Audit-Log mit Ansicht, Export und Prüfung der
+> Hash-Kette sind umgesetzt (Phasen 1 bis 3); Agenten-Token sind geplant (Phase 5).
 
 ## Akteure
 

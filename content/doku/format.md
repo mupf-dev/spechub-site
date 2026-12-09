@@ -5,7 +5,7 @@ group: konzept
 order: 30
 quelle: SPEC-1, ADR-1
 ---
-> Stand: Export und Import von Specs sind seit Phase 1 umgesetzt; Entscheidungen folgen in Phase 2. Die Spezifikation von SpecHub selbst ist bereits in diesem Format
+> Stand: Export und Import von Specs (Phase 1) und Entscheidungen (Phase 2) sind umgesetzt. Die Spezifikation von SpecHub selbst ist bereits in diesem Format
 > geschrieben.
 
 ## Grundsatz

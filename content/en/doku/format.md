@@ -6,7 +6,7 @@ order: 30
 quelle: SPEC-1, ADR-1
 de: format
 ---
-> Status: export and import of specs are implemented since phase 1; decisions follow in phase 2. SpecHub's own specification is already written in this format.
+> Status: export and import of specs (phase 1) and decisions (phase 2) are implemented. SpecHub's own specification is already written in this format.
 
 ## Principle
 

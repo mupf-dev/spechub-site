@@ -6,8 +6,8 @@ order: 20
 quelle: SPEC-1, ADR-6, ADR-8, ADR-9
 de: freigabe
 ---
-> Status: actors, roles, OIDC sign-in and the audit log with hash chain are implemented since phase 1; agent tokens
-> (phase 5), the complete approval gate and the audit view (phase 3) are planned.
+> Status: actors, roles, OIDC sign-in, the approval gate and the audit log with view, export and hash-chain
+> verification are implemented (phases 1 to 3); agent tokens are planned (phase 5).
 
 ## Actors
 

@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Stand und Phasen von SpecHub – Phasen 0 und 1 sind abgeschlossen, Phase 2 ist die nächste, Phasen 3 bis 7 (inklusive Compliance-Katalogen) sind geplant.
+summary: Stand und Phasen von SpecHub – Phasen 0 bis 3 sind abgeschlossen, Phase 4 ist die nächste, Phasen 5 bis 7 (inklusive Compliance-Katalogen) sind geplant.
 toc: ja
 ---
 SpecHub entsteht **in Phasen**. Jede Phase soll lauffähig und getestet sein, bevor die nächste beginnt. Das Projekt
@@ -14,9 +14,9 @@ arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen
 <ol class="rm-phases" aria-label="Phasen von SpecHub" style="counter-reset: rmp -1">
 <li class="done"><span class="n">Phase</span><strong>Spec, Entscheidungen, Plan</strong><span class="status-ok">Abgeschlossen</span><p>Spezifikation mit 27 Anforderungen, 16 ADRs, Plan mit Tasks je Anforderung.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Grundgerüst und Specs</strong><span class="status-ok">Abgeschlossen</span><p>Datenmodell, Anmeldung, Projekte, Specs mit Revisionen, Markdown-Export/-Import, Audit-Log; 173 Tests.</p></li>
-<li class="next"><span class="n">Phase</span><strong>Entscheidungen und Rückverfolgbarkeit</strong><span class="status-run">Als Nächstes</span><p>ADRs, Verknüpfungen, Suche, externe Verweise.</p></li>
-<li><span class="n">Phase</span><strong>Review und Audit</strong><span class="status-plan">Geplant</span><p>Review und Freigabe, offene Fragen, Audit-Log.</p></li>
-<li><span class="n">Phase</span><strong>Pläne und Tasks</strong><span class="status-plan">Geplant</span><p>Tasks, Veraltet-Markierung, Abdeckungsansicht.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Entscheidungen und Rückverfolgbarkeit</strong><span class="status-ok">Abgeschlossen</span><p>ADRs, Verknüpfungen, Suche, externe Verweise.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Review und Audit</strong><span class="status-ok">Abgeschlossen</span><p>Review und Freigabe, offene Fragen, Audit-Log.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Pläne und Tasks</strong><span class="status-run">Als Nächstes</span><p>Tasks, Veraltet-Markierung, Abdeckungsansicht.</p></li>
 <li><span class="n">Phase</span><strong>Agenten-Zugang</strong><span class="status-plan">Geplant</span><p>Agenten-Identitäten, REST-API mit OpenAPI, MCP-Server, Kontextpaket.</p></li>
 <li><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-plan">Geplant</span><p>Webhooks, Betriebsdoku, Beispieldaten, Härtung, Abnahmetest.</p></li>
 <li><span class="n">Phase</span><strong>Compliance-Kataloge</strong><span class="status-plan">Geplant</span><p>Unternehmensweite Vorgaben, Statement of Applicability, OSCAL (SPEC-2).</p></li>
@@ -55,22 +55,24 @@ Der MCP-Server ist in dieser Phase nur ein Platzhalter.
 
 ## Phase 2 – Entscheidungen, Verknüpfungen, Rückverfolgbarkeit, Suche {#phase-2}
 
-<span class="status-run">Als Nächstes</span>
+<span class="status-ok">Abgeschlossen</span>
 
 ADR-Lebenszyklus mit Optionen, Ablösung und Herkunft; Verknüpfungen zwischen Entscheidungen, Specs und Anforderungen
 in beide Richtungen; ADR-Export und -Import; Volltextsuche; externe Verweise an Specs.
 
 ## Phase 3 – Review und Freigabe, offene Fragen, Audit-Log {#phase-3}
 
-<span class="status-plan">Geplant</span>
+<span class="status-ok">Abgeschlossen</span>
 
 Review-Anfragen mit benannten Reviewern, verankerte Kommentare, Freigabe-Regeln je Projekt, die Freigabesperre
 (offene Kommentare, blockierende Fragen, Autorregel, nur Menschen), offene Fragen mit Übernahme in ADR-Entwurf oder
-Änderungsvorschlag sowie die Audit-Ansicht mit Filter, Export und Prüfung der Hash-Kette.
+Änderungsvorschlag sowie die Audit-Ansicht mit Filter, Export, Prüfung der Hash-Kette und Historie je Objekt.
+
+Nach Phase 3 laufen 380 automatisierte Tests gegen eine echte PostgreSQL-Datenbank, dazu 40 Tests der Web-Oberfläche.
 
 ## Phase 4 – Pläne, Tasks, Veraltet-Markierung, Abdeckung {#phase-4}
 
-<span class="status-plan">Geplant</span>
+<span class="status-run">Als Nächstes</span>
 
 Pläne an freigegebenen Revisionen, Tasks mit Verknüpfungen, Abhängigkeiten (mit Zyklusprüfung), Bearbeitern und
 Nachweisen; Veraltet-Markierung bei neuer Freigabe samt Ablauf zum Nachziehen auf die neue Revision;

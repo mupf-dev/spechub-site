@@ -5,7 +5,7 @@ toc: ja
 de: agenten
 ---
 > **Status:** December 2026. Agent access is **planned** for **phase 5**; the MCP server is only a placeholder so far.
-> Available since phase 1 is the REST API with OpenAPI for projects and specs. This page describes the concept from
+> Available is the REST API with OpenAPI for the features of phases 1 to 3. This page describes the concept from
 > the specification.
 
 ## Principle: agents propose, humans approve {#principle}
@@ -88,7 +88,7 @@ agents see exactly the same working basis.
 
 ## REST API {#rest}
 
-*Available for the phase-1 features; full scope planned for phase 5.*
+*Available for the features of phases 1 to 3; full scope planned for phase 5.*
 
 - Versioned under `/api/v1`, covering the full functionality of the UI.
 - OpenAPI description generated from code, served at a fixed URL.

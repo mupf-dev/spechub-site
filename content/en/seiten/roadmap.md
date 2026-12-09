@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Status and phases of SpecHub – phases 0 and 1 are done, phase 2 is next, phases 3 to 7 (including compliance catalogs) are planned.
+summary: Status and phases of SpecHub – phases 0 to 3 are done, phase 4 is next, phases 5 to 7 (including compliance catalogs) are planned.
 toc: ja
 de: roadmap
 ---
@@ -15,9 +15,9 @@ works spec-driven itself: specification, decisions and plan live in the
 <ol class="rm-phases" aria-label="Phases of SpecHub" style="counter-reset: rmp -1">
 <li class="done"><span class="n">Phase</span><strong>Spec, decisions, plan</strong><span class="status-ok">Done</span><p>Specification with 27 requirements, 16 ADRs, plan with tasks per requirement.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Skeleton and specs</strong><span class="status-ok">Done</span><p>Data model, sign-in, projects, specs with revisions, Markdown export/import, audit log; 173 tests.</p></li>
-<li class="next"><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-run">Next</span><p>ADRs, links, search, external references.</p></li>
-<li><span class="n">Phase</span><strong>Review and audit</strong><span class="status-plan">Planned</span><p>Review and approval, open questions, audit log.</p></li>
-<li><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-plan">Planned</span><p>Tasks, stale marking, coverage view.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-ok">Done</span><p>ADRs, links, search, external references.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Review and audit</strong><span class="status-ok">Done</span><p>Review and approval, open questions, audit log.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-run">Next</span><p>Tasks, stale marking, coverage view.</p></li>
 <li><span class="n">Phase</span><strong>Agent access</strong><span class="status-plan">Planned</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
 <li><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-plan">Planned</span><p>Webhooks, operations docs, sample data, hardening, acceptance test.</p></li>
 <li><span class="n">Phase</span><strong>Compliance catalogs</strong><span class="status-plan">Planned</span><p>Organisation-wide requirements, statement of applicability, OSCAL (SPEC-2).</p></li>
@@ -56,22 +56,24 @@ The MCP server is only a placeholder in this phase.
 
 ## Phase 2 – decisions, links, traceability, search {#phase-2}
 
-<span class="status-run">Next</span>
+<span class="status-ok">Done</span>
 
 ADR life cycle with options, superseding and origin; links between decisions, specs and requirements in both
 directions; ADR export and import; full-text search; external references on specs.
 
 ## Phase 3 – review and approval, questions, audit log {#phase-3}
 
-<span class="status-plan">Planned</span>
+<span class="status-ok">Done</span>
 
 Review requests with named reviewers, anchored comments, per-project approval rules, the approval gate (open comments,
 blocking questions, author rule, humans only), questions that can become an ADR draft or change proposal, and the
-audit view with filters, export and hash-chain verification.
+audit view with filters, export, hash-chain verification and history per object.
+
+After phase 3, 380 automated tests run against a real PostgreSQL database, plus 40 web UI tests.
 
 ## Phase 4 – plans, tasks, stale marking, coverage {#phase-4}
 
-<span class="status-plan">Planned</span>
+<span class="status-run">Next</span>
 
 Plans bound to approved revisions, tasks with links, dependencies (with cycle check), assignees and evidence; stale
 marking on a new approval including a flow to rebase onto the new revision; coverage view.

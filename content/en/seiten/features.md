@@ -1,11 +1,11 @@
 ---
 title: Features
-summary: What SpecHub does and is meant to do – available since phase 1 are specs with immutable revisions, stable IDs, diff, Markdown export/import, audit log, OIDC and REST API; decisions, review, tasks, agent access and compliance catalogs are planned.
+summary: What SpecHub does and is meant to do – available are specs with immutable revisions, stable IDs, diff, decisions, traceability, search, review and approval, open questions, Markdown export/import, audit log, OIDC and REST API; tasks, agent access, webhooks and compliance catalogs are planned.
 toc: ja
 de: funktionen
 ---
 > **Status:** December 2026 – early development stage, testable self-hosted (`docker compose up`). Sections marked
-> **Available (phase 1)** are implemented and tested; everything marked **Planned** is described in the specification
+> **Available (phases 1–3)** are implemented and tested; everything marked **Planned** is described in the specification
 > but not implemented yet. The [roadmap](roadmap.html) shows in which phase it is built.
 
 SpecHub organises content as **workspace → project → specs, decisions and plans**. Every project has a short key,
@@ -33,8 +33,7 @@ and all objects get stable, readable IDs that are never reused.
 - An approved revision is never modified. Any attempt to change it – via UI, REST or MCP – is rejected with a hint on
   how to create a new revision.
 - Diff between any two revisions at the level of sections and of individual requirements and criteria.
-- *Planned (phase 3):* review requests with named reviewers, anchored comments and the complete approval gate (see
-  [Review](#review)).
+- Review and approval with named reviewers, comments and approval gate: see [Review](#review).
 
 ## Requirements and acceptance criteria {#requirements}
 
@@ -47,7 +46,7 @@ and all objects get stable, readable IDs that are never reused.
 
 ## Decisions (ADRs) {#decisions}
 
-*Planned for phase 2.*
+**Available (phase 2).** Only humans can accept or reject.
 
 - Sequential number per project (`ADR-7`), status `Proposed` → `Accepted` | `Rejected`, later `Superseded` with a
   link to the superseding decision.
@@ -57,15 +56,17 @@ and all objects get stable, readable IDs that are never reused.
 
 ## Traceability and search {#traceability}
 
-*Planned for phase 2.*
+**Available (phase 2)**, tasks and evidence *planned (phase 4)*.
 
-- Requirement → acceptance criterion → task → evidence, and decision ↔ requirement, in both directions.
-- Full-text search across specs, decisions and tasks using PostgreSQL built-in features.
-- External references (system, type, URL, external ID) on specs and tasks to prepare later integrations.
+- Decision ↔ spec or requirement in both directions; a traceability view per requirement.
+- Full-text search across specs, requirements and decisions using PostgreSQL built-in features.
+- External references (system, type, URL, external ID) on specs to prepare later integrations.
+- *Planned (phase 4):* the chain requirement → acceptance criterion → task → evidence, search over tasks and external
+  references on tasks.
 
 ## Review, approval and open questions {#review}
 
-*Planned for phase 3.*
+**Available (phase 3).**
 
 - Review request on a revision with named reviewers.
 - Comments anchored at a section, a requirement or a criterion; can be answered and resolved.
@@ -73,13 +74,13 @@ and all objects get stable, readable IDs that are never reused.
   not by the author.
 - Approval only with no unresolved comments and no open **blocking** questions – and only by humans with the
   Maintainer or Admin role.
-- Open questions from humans and agents on specs or tasks; an answer can be turned into an ADR draft or a spec change
-  proposal with one action.
+- Open questions with answers, optionally blocking; an answer can be turned into an ADR draft or a spec change
+  proposal with one action. Questions on tasks follow with phase 4.
 
 ## Audit log {#audit}
 
-**Available (phase 1):** recording of every write with a hash chain. *Planned (phase 3):* view, filters, export and
-verification in the UI.
+**Available (phases 1–3):** recording with hash chain, audit view with filters, export, hash-chain verification and
+history per object.
 
 - Immutable record of every write: who (human or agent, for agents which token), what, when, before and after.
 - Viewable per object in the UI, filterable per project and exportable as CSV or JSON.
@@ -103,9 +104,9 @@ context bundle – described in detail on [For agents](agents.html).
 
 ## Markdown export and import {#markdown}
 
-**Available (phase 1) for specs**, *planned (phase 2) for decisions.*
+**Available (phases 1 and 2)** for specs and decisions.
 
-Every spec – and later every decision – can be exported as a Markdown file with YAML front matter and imported again without
+Every spec and every decision can be exported as a Markdown file with YAML front matter and imported again without
 loss. The format is described on the concept page [Markdown exchange format](docs/format.html).
 
 ## Integrations and operations {#operations}

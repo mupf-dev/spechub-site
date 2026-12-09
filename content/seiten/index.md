@@ -60,7 +60,7 @@ hero: ja
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><b>3 Zugänge</b><span>Web-UI, REST-API und MCP-Server auf einer Service-Schicht</span></div></li>
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>0 Freigaberechte</b><span>für Agenten – serverseitig erzwungen, nicht nur in der Oberfläche</span></div></li>
     <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div><b>1 Aufruf</b><span>liefert Agenten das vollständige Kontextpaket als Markdown</span></div></li>
-    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></span><div><b>Phase 1 fertig</b><span>früher Entwicklungsstand, selbst gehostet testbar</span></div></li>
+    <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></span><div><b>Phasen 1–3 fertig</b><span>früher Entwicklungsstand, selbst gehostet testbar</span></div></li>
   </ul>
 </div>
 
@@ -132,13 +132,5 @@ hero: ja
   <div class="wrap">
     <div>
       <p class="eyebrow">Stand: Dezember 2026</p>
-      <h2 id="stand-cta">Früher Entwicklungsstand – Phase 1 ist abgeschlossen.</h2>
-      <p>Per <code>docker compose up</code> laufen bereits Projekte mit Rollen, Specs mit unveränderlichen Revisionen und stabilen IDs, Diff-Ansicht, verlustfreier Markdown-Export/-Import, Audit-Log mit Hash-Kette, OIDC-Anmeldung, REST-API mit OpenAPI und die deutsche Web-Oberfläche – abgesichert durch 173 Tests. Entscheidungen, Review mit Kommentaren, Tasks und der Agenten-Zugang per MCP folgen in den nächsten Phasen. Früher Entwicklungsstand, selbst gehostet testbar. SpecHub entsteht selbst spec-driven: seine eigene Spec ist der erste Anwendungsfall.</p>
-      <div class="buttons">
-        <a class="btn primary" href="roadmap.html">Zur Roadmap</a>
-        <a class="btn" href="https://github.com/mupf-dev/spechub" rel="noopener">Code und Spec auf GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-:::
+      <h2 id="stand-cta">Früher Entwicklungsstand – Phasen 1 bis 3 sind abgeschlossen.</h2>
+      <p>Per <code>docker compose up</code> laufen bereits: Projekte mit Rollen und OIDC-Anmeldung, Specs mit unveränderlichen Revisionen, stabilen IDs und Diff, Entscheidungen (ADRs) mit Lebenszyklus und Rückverfolgung je Anforderung, Volltextsuche, Review mit benannten Reviewern, verankerten Kommentaren und Freigabesperre, offene Fragen, verlustfreier Markdown-Export/-Import sowie das Audit-Log mit Ansicht, Export und Prüfung der Hash-Kette – abgesichert durch 380 Tests plus 40 Tests der Web-Oberfläche. Pläne und Tasks, Agenten-Token, MCP-Werkzeuge und Kontextpaket folgen. Früher Entwicklungsstand, selbst gehostet testbar. SpecHub entsteht selbst spec-driven: seine eigene Spec ist der erste Anwendungsfall.</p>

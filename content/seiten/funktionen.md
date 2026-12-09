@@ -1,10 +1,10 @@
 ---
 title: Funktionen
-summary: Was SpecHub kann und können soll – verfügbar seit Phase 1 sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Markdown-Export/-Import, Audit-Log, OIDC und REST-API; Entscheidungen, Review, Tasks, Agenten-Zugang und Compliance-Kataloge sind geplant.
+summary: Was SpecHub kann und können soll – verfügbar sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Entscheidungen, Rückverfolgung, Suche, Review und Freigabe, offene Fragen, Markdown-Export/-Import, Audit-Log, OIDC und REST-API; Tasks, Agenten-Zugang, Webhooks und Compliance-Kataloge sind geplant.
 toc: ja
 ---
 > **Stand:** Dezember 2026 – früher Entwicklungsstand, selbst gehostet testbar (`docker compose up`).
-> Abschnitte mit **Verfügbar (Phase 1)** sind umgesetzt und getestet; alles mit **Geplant** ist in der Spezifikation
+> Abschnitte mit **Verfügbar (Phase 1–3)** sind umgesetzt und getestet; alles mit **Geplant** ist in der Spezifikation
 > beschrieben, aber noch nicht umgesetzt. In welcher Phase es entsteht, zeigt die [Roadmap](roadmap.html).
 
 SpecHub ordnet Inhalte als **Workspace → Projekt → Specs, Entscheidungen und Pläne**. Jedes Projekt hat einen
@@ -32,8 +32,7 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 - Eine freigegebene Revision wird nie verändert. Jeder Änderungsversuch – egal ob über UI, REST oder MCP – wird
   abgelehnt, mit dem Hinweis, wie man eine neue Revision anlegt.
 - Diff zwischen zwei beliebigen Revisionen auf Ebene der Abschnitte und der einzelnen Anforderungen und Kriterien.
-- *Geplant (Phase 3):* Review-Anfragen mit benannten Reviewern, verankerte Kommentare und die vollständige
-  Freigabesperre (siehe [Review](#review)).
+- Review und Freigabe mit benannten Reviewern, Kommentaren und Freigabesperre: siehe [Review](#review).
 
 ## Anforderungen und Akzeptanzkriterien {#anforderungen}
 
@@ -46,7 +45,7 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 
 ## Entscheidungen (ADRs) {#entscheidungen}
 
-*Geplant für Phase 2.*
+**Verfügbar (Phase 2).** Annehmen und Ablehnen können nur Menschen.
 
 - Fortlaufende Nummer je Projekt (`ADR-7`), Status `Proposed` → `Accepted` | `Rejected`, später `Superseded` mit
   Verweis auf die ablösende Entscheidung.
@@ -57,15 +56,17 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 
 ## Rückverfolgbarkeit und Suche {#rueckverfolgbarkeit}
 
-*Geplant für Phase 2.*
+**Verfügbar (Phase 2)**, Tasks und Nachweise *geplant (Phase 4)*.
 
-- Anforderung → Akzeptanzkriterium → Task → Nachweis und Entscheidung ↔ Anforderung, in beide Richtungen.
-- Volltextsuche über Specs, Entscheidungen und Tasks mit PostgreSQL-Bordmitteln.
-- Externe Verweise (System, Typ, URL, externe ID) an Specs und Tasks als Vorbereitung für spätere Integrationen.
+- Entscheidung ↔ Spec bzw. Anforderung in beide Richtungen; je Anforderung eine Rückverfolgungsansicht.
+- Volltextsuche über Specs, Anforderungen und Entscheidungen mit PostgreSQL-Bordmitteln.
+- Externe Verweise (System, Typ, URL, externe ID) an Specs als Vorbereitung für spätere Integrationen.
+- *Geplant (Phase 4):* die Kette Anforderung → Akzeptanzkriterium → Task → Nachweis, Suche über Tasks und externe
+  Verweise an Tasks.
 
 ## Review, Freigabe und offene Fragen {#review}
 
-*Geplant für Phase 3.*
+**Verfügbar (Phase 3).**
 
 - Review-Anfrage auf eine Revision mit benannten Reviewern.
 - Kommentare verankert an einem Abschnitt, einer Anforderung oder einem Kriterium; beantwortbar und als erledigt
@@ -74,13 +75,13 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
   nicht durch den Autor.
 - Freigabe nur ohne offene Kommentare und ohne offene **blockierende** Fragen – und nur durch Menschen mit der Rolle
   Maintainer oder Admin.
-- Offene Fragen von Menschen und Agenten zu Specs oder Tasks; aus einer Antwort entsteht mit einer Aktion ein
-  ADR-Entwurf oder ein Spec-Änderungsvorschlag.
+- Offene Fragen mit Antwort, optional blockierend; aus einer Antwort entsteht mit einer Aktion ein ADR-Entwurf oder
+  ein Spec-Änderungsvorschlag. Fragen zu Tasks folgen mit Phase 4.
 
 ## Audit-Log {#audit}
 
-**Verfügbar (Phase 1):** Protokollierung aller schreibenden Vorgänge mit Hash-Kette. *Geplant (Phase 3):* Ansicht,
-Filter, Export und Prüffunktion in der Oberfläche.
+**Verfügbar (Phase 1–3):** Protokollierung mit Hash-Kette, Audit-Ansicht mit Filtern, Export, Prüfung der Hash-Kette
+und Historie je Objekt.
 
 - Unveränderliches Protokoll aller schreibenden Vorgänge: wer (Mensch oder Agent, bei Agenten welches Token), was,
   wann, vorher und nachher.
@@ -105,9 +106,9 @@ Kontextpaket – ausführlich auf der Seite [Für Agenten](agenten.html).
 
 ## Markdown-Export und -Import {#markdown}
 
-**Verfügbar (Phase 1) für Specs**, *geplant (Phase 2) für Entscheidungen.*
+**Verfügbar (Phase 1 und 2)** für Specs und Entscheidungen.
 
-Jede Spec – und künftig jede Entscheidung – lässt sich als Markdown-Datei mit YAML-Frontmatter exportieren und verlustfrei
+Jede Spec und jede Entscheidung lässt sich als Markdown-Datei mit YAML-Frontmatter exportieren und verlustfrei
 wieder importieren. Das Format beschreibt die Konzeptseite [Markdown-Austauschformat](doku/format.html).
 
 ## Integrationen und Betrieb {#betrieb}
