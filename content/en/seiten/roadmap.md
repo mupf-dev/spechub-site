@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Status and phases of SpecHub – phases 0 to 3 are done, phase 4 is next, phases 5 to 7 (including compliance catalogs) are planned.
+summary: Status and phases of SpecHub – phases 0 to 4 are done, phase 5 is next, phases 6 and 7 (including compliance catalogs) are planned.
 toc: ja
 de: roadmap
 ---
@@ -17,8 +17,8 @@ works spec-driven itself: specification, decisions and plan live in the
 <li class="done"><span class="n">Phase</span><strong>Skeleton and specs</strong><span class="status-ok">Done</span><p>Data model, sign-in, projects, specs with revisions, Markdown export/import, audit log; 173 tests.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Decisions and traceability</strong><span class="status-ok">Done</span><p>ADRs, links, search, external references.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Review and audit</strong><span class="status-ok">Done</span><p>Review and approval, open questions, audit log.</p></li>
-<li class="next"><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-run">Next</span><p>Tasks, stale marking, coverage view.</p></li>
-<li><span class="n">Phase</span><strong>Agent access</strong><span class="status-plan">Planned</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-ok">Done</span><p>Tasks, stale marking, coverage view.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Agent access</strong><span class="status-run">Next</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
 <li><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-plan">Planned</span><p>Webhooks, operations docs, sample data, hardening, acceptance test.</p></li>
 <li><span class="n">Phase</span><strong>Compliance catalogs</strong><span class="status-plan">Planned</span><p>Organisation-wide requirements, statement of applicability, OSCAL (SPEC-2).</p></li>
 </ol>
@@ -73,14 +73,24 @@ After phase 3, 380 automated tests run against a real PostgreSQL database, plus 
 
 ## Phase 4 – plans, tasks, stale marking, coverage {#phase-4}
 
-<span class="status-run">Next</span>
+<span class="status-ok">Done</span>
 
-Plans bound to approved revisions, tasks with links, dependencies (with cycle check), assignees and evidence; stale
-marking on a new approval including a flow to rebase onto the new revision; coverage view.
+Plans bound to approved revisions, tasks with links, dependencies (with cycle check), assignees and evidence (“done”
+only with evidence); stale marking on a new approval, showing the change and rebasing onto the new revision; coverage
+view. This completes the chain requirement → task → evidence.
+
+After phase 4, 478 automated tests run against a real PostgreSQL database, plus 67 web UI tests.
+
+### Single-user mode {#single-user}
+
+<span class="status-run">In progress</span>
+
+Solo users will be able to approve their own specs; open items can be overridden with a justification that is recorded
+in the audit log. Agents never can.
 
 ## Phase 5 – agents, REST API, OpenAPI, MCP, context bundle {#phase-5}
 
-<span class="status-plan">Planned</span>
+<span class="status-run">Next</span>
 
 Agent identities with tokens and scopes, a complete REST API with OpenAPI, the MCP server with all tools and helpful
 error messages, and the context bundle in service, REST, MCP and UI. Details: [For agents](agents.html).

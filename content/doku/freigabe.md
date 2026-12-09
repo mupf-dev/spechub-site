@@ -35,6 +35,9 @@ Eine Revision lässt sich nur freigeben, wenn
 
 Scheitert eine Bedingung, nennt die Fehlermeldung einen stabilen Code und den richtigen nächsten Schritt.
 
+Im **Einzelmodus** (in Arbeit) sollen Alleinnutzer selbst freigeben und offene Punkte mit Begründung übersteuern
+können; die Begründung landet im Audit-Log. Für Agenten gilt das nie.
+
 ## Anmeldung
 
 - Menschen: generisches OIDC mit Authorization Code Flow und PKCE (Zielumgebung Microsoft Entra ID), Sitzungen

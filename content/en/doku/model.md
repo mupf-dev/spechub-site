@@ -6,7 +6,7 @@ order: 10
 quelle: SPEC-1, ADR-7, ADR-10, ADR-15
 de: modell
 ---
-> Status: IDs, revisions and diff are implemented since phase 1; stale marking is planned (phase 4).
+> Status: IDs, revisions and diff (phase 1) and stale marking (phase 4) are implemented.
 
 ## Structure
 

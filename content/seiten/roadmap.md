@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Stand und Phasen von SpecHub – Phasen 0 bis 3 sind abgeschlossen, Phase 4 ist die nächste, Phasen 5 bis 7 (inklusive Compliance-Katalogen) sind geplant.
+summary: Stand und Phasen von SpecHub – Phasen 0 bis 4 sind abgeschlossen, Phase 5 ist die nächste, Phasen 6 und 7 (inklusive Compliance-Katalogen) sind geplant.
 toc: ja
 ---
 SpecHub entsteht **in Phasen**. Jede Phase soll lauffähig und getestet sein, bevor die nächste beginnt. Das Projekt
@@ -16,8 +16,8 @@ arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen
 <li class="done"><span class="n">Phase</span><strong>Grundgerüst und Specs</strong><span class="status-ok">Abgeschlossen</span><p>Datenmodell, Anmeldung, Projekte, Specs mit Revisionen, Markdown-Export/-Import, Audit-Log; 173 Tests.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Entscheidungen und Rückverfolgbarkeit</strong><span class="status-ok">Abgeschlossen</span><p>ADRs, Verknüpfungen, Suche, externe Verweise.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Review und Audit</strong><span class="status-ok">Abgeschlossen</span><p>Review und Freigabe, offene Fragen, Audit-Log.</p></li>
-<li class="next"><span class="n">Phase</span><strong>Pläne und Tasks</strong><span class="status-run">Als Nächstes</span><p>Tasks, Veraltet-Markierung, Abdeckungsansicht.</p></li>
-<li><span class="n">Phase</span><strong>Agenten-Zugang</strong><span class="status-plan">Geplant</span><p>Agenten-Identitäten, REST-API mit OpenAPI, MCP-Server, Kontextpaket.</p></li>
+<li class="done"><span class="n">Phase</span><strong>Pläne und Tasks</strong><span class="status-ok">Abgeschlossen</span><p>Tasks, Veraltet-Markierung, Abdeckungsansicht.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Agenten-Zugang</strong><span class="status-run">Als Nächstes</span><p>Agenten-Identitäten, REST-API mit OpenAPI, MCP-Server, Kontextpaket.</p></li>
 <li><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-plan">Geplant</span><p>Webhooks, Betriebsdoku, Beispieldaten, Härtung, Abnahmetest.</p></li>
 <li><span class="n">Phase</span><strong>Compliance-Kataloge</strong><span class="status-plan">Geplant</span><p>Unternehmensweite Vorgaben, Statement of Applicability, OSCAL (SPEC-2).</p></li>
 </ol>
@@ -72,15 +72,24 @@ Nach Phase 3 laufen 380 automatisierte Tests gegen eine echte PostgreSQL-Datenba
 
 ## Phase 4 – Pläne, Tasks, Veraltet-Markierung, Abdeckung {#phase-4}
 
-<span class="status-run">Als Nächstes</span>
+<span class="status-ok">Abgeschlossen</span>
 
 Pläne an freigegebenen Revisionen, Tasks mit Verknüpfungen, Abhängigkeiten (mit Zyklusprüfung), Bearbeitern und
-Nachweisen; Veraltet-Markierung bei neuer Freigabe samt Ablauf zum Nachziehen auf die neue Revision;
-Abdeckungsansicht.
+Nachweisen („Erledigt“ nur mit Nachweis); Veraltet-Markierung bei neuer Freigabe samt Anzeige der Änderung und
+Umstellen auf die neue Revision; Abdeckungsansicht. Damit ist die Kette Anforderung → Task → Nachweis vollständig.
+
+Nach Phase 4 laufen 478 automatisierte Tests gegen eine echte PostgreSQL-Datenbank, dazu 67 Tests der Web-Oberfläche.
+
+### Einzelmodus {#einzelmodus}
+
+<span class="status-run">In Arbeit</span>
+
+Alleinnutzer sollen ihre Specs selbst freigeben können; offene Punkte lassen sich mit Begründung übersteuern, die im
+Audit-Log landet. Agenten können das nie.
 
 ## Phase 5 – Agenten, REST-API, OpenAPI, MCP, Kontextpaket {#phase-5}
 
-<span class="status-plan">Geplant</span>
+<span class="status-run">Als Nächstes</span>
 
 Agenten-Identitäten mit Token und Scopes, vollständige REST-API mit OpenAPI, MCP-Server mit allen Werkzeugen und
 hilfreichen Fehlermeldungen, das Kontextpaket in Service, REST, MCP und Oberfläche. Details: [Für Agenten](agenten.html).

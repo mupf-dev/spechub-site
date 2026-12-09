@@ -47,6 +47,7 @@
 <p>A revision can only be approved if</p>
 <ul><li>the actor is a <strong>human</strong> with the Maintainer or Admin role,</li><li><strong>no comment</strong> is unresolved and <strong>no blocking question</strong> is open,</li><li>the project rule is met (default: one approval, not by the author),</li><li>the draft is based on the <strong>latest approved revision</strong>.</li></ul>
 <p>If a condition fails, the error carries a stable code and the right next step.</p>
+<p>In <strong>single-user mode</strong> (in progress) solo users will be able to approve their own work and override open items with a justification that is recorded in the audit log. This never applies to agents.</p>
 <h2 id="sign-in">Sign-in<a class="anchor" href="#sign-in" aria-label="Link to this section">#</a></h2>
 <ul><li>Humans: generic OIDC with authorization code flow and PKCE (target environment Microsoft Entra ID), server-side sessions with idle and absolute timeouts.</li><li>A development login can be enabled via environment variable; in production configuration the server refuses to start.</li><li>Agents: tokens are stored only as hashes, have a mandatory expiry (at most 365 days) and can be revoked individually.</li></ul>
 <h2 id="audit-log">Audit log<a class="anchor" href="#audit-log" aria-label="Link to this section">#</a></h2>

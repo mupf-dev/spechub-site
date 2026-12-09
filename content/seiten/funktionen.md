@@ -1,10 +1,10 @@
 ---
 title: Funktionen
-summary: Was SpecHub kann und können soll – verfügbar sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Entscheidungen, Rückverfolgung, Suche, Review und Freigabe, offene Fragen, Markdown-Export/-Import, Audit-Log, OIDC und REST-API; Tasks, Agenten-Zugang, Webhooks und Compliance-Kataloge sind geplant.
+summary: Was SpecHub kann und können soll – verfügbar sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Entscheidungen, Rückverfolgung, Suche, Review und Freigabe, offene Fragen, Pläne und Tasks mit Abdeckung, Markdown-Export/-Import, Audit-Log, OIDC und REST-API; Einzelmodus in Arbeit; Agenten-Zugang, Webhooks und Compliance-Kataloge sind geplant.
 toc: ja
 ---
 > **Stand:** Dezember 2026 – früher Entwicklungsstand, selbst gehostet testbar (`docker compose up`).
-> Abschnitte mit **Verfügbar (Phase 1–3)** sind umgesetzt und getestet; alles mit **Geplant** ist in der Spezifikation
+> Abschnitte mit **Verfügbar (Phase 1–4)** sind umgesetzt und getestet, **In Arbeit** wird gerade gebaut; alles mit **Geplant** ist in der Spezifikation
 > beschrieben, aber noch nicht umgesetzt. In welcher Phase es entsteht, zeigt die [Roadmap](roadmap.html).
 
 SpecHub ordnet Inhalte als **Workspace → Projekt → Specs, Entscheidungen und Pläne**. Jedes Projekt hat einen
@@ -56,13 +56,12 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 
 ## Rückverfolgbarkeit und Suche {#rueckverfolgbarkeit}
 
-**Verfügbar (Phase 2)**, Tasks und Nachweise *geplant (Phase 4)*.
+**Verfügbar (Phasen 2 und 4).**
 
 - Entscheidung ↔ Spec bzw. Anforderung in beide Richtungen; je Anforderung eine Rückverfolgungsansicht.
 - Volltextsuche über Specs, Anforderungen und Entscheidungen mit PostgreSQL-Bordmitteln.
 - Externe Verweise (System, Typ, URL, externe ID) an Specs als Vorbereitung für spätere Integrationen.
-- *Geplant (Phase 4):* die Kette Anforderung → Akzeptanzkriterium → Task → Nachweis, Suche über Tasks und externe
-  Verweise an Tasks.
+- Die Kette Anforderung → Akzeptanzkriterium → Task → Nachweis ist vollständig (Phase 4).
 
 ## Review, Freigabe und offene Fragen {#review}
 
@@ -76,7 +75,7 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 - Freigabe nur ohne offene Kommentare und ohne offene **blockierende** Fragen – und nur durch Menschen mit der Rolle
   Maintainer oder Admin.
 - Offene Fragen mit Antwort, optional blockierend; aus einer Antwort entsteht mit einer Aktion ein ADR-Entwurf oder
-  ein Spec-Änderungsvorschlag. Fragen zu Tasks folgen mit Phase 4.
+  ein Spec-Änderungsvorschlag. Fragen zu Tasks sind geplant.
 
 ## Audit-Log {#audit}
 
@@ -90,14 +89,24 @@ und Historie je Objekt.
 
 ## Pläne, Tasks und Abdeckung {#plaene}
 
-*Geplant für Phase 4.*
+**Verfügbar (Phase 4).**
 
 - Ein Plan gehört zu genau einer freigegebenen Revision: kurzer Umsetzungsansatz plus Tasks.
 - Tasks mit verknüpften Anforderungen und Kriterien, Abhängigkeiten, Status (`Todo`, `In Progress`, `Blocked`,
   `In Review`, `Done`), Bearbeiter (Mensch oder Agent), Nachweisen (PR, Commit, Testlauf, Sonstiges) und Notizen.
+  Abhängigkeiten werden auf Zyklen geprüft; „Erledigt“ geht nur mit Nachweis.
 - **Veraltet-Markierung:** Wird eine neue Revision freigegeben, markiert SpecHub Plan und Tasks, deren Anforderungen
-  sich geändert haben, und zeigt, was sich geändert hat.
-- **Abdeckungsansicht:** Welche Anforderungen und Kriterien haben noch keine Task, welche sind erledigt und belegt?
+  sich geändert haben, zeigt, was sich geändert hat, und erlaubt das Umstellen auf die neue Revision.
+- **Abdeckungsansicht:** Welche Anforderungen und Kriterien sind nicht abgedeckt, abgedeckt, erledigt oder belegt?
+
+## Einzelmodus {#einzelmodus}
+
+**In Arbeit.**
+
+- Für Alleinnutzer: Wer allein an einem Projekt arbeitet, kann seine Specs selbst freigeben.
+- Offene Punkte, die eine Freigabe sonst sperren, lassen sich mit einer Begründung übersteuern; die Begründung landet
+  im Audit-Log.
+- Agenten können nie freigeben und nie übersteuern – auch nicht im Einzelmodus.
 
 ## Agenten-Zugang {#agenten}
 

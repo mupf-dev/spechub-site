@@ -1,11 +1,11 @@
 ---
 title: Features
-summary: What SpecHub does and is meant to do – available are specs with immutable revisions, stable IDs, diff, decisions, traceability, search, review and approval, open questions, Markdown export/import, audit log, OIDC and REST API; tasks, agent access, webhooks and compliance catalogs are planned.
+summary: What SpecHub does and is meant to do – available are specs with immutable revisions, stable IDs, diff, decisions, traceability, search, review and approval, open questions, plans and tasks with coverage, Markdown export/import, audit log, OIDC and REST API; single-user mode in progress; agent access, webhooks and compliance catalogs are planned.
 toc: ja
 de: funktionen
 ---
 > **Status:** December 2026 – early development stage, testable self-hosted (`docker compose up`). Sections marked
-> **Available (phases 1–3)** are implemented and tested; everything marked **Planned** is described in the specification
+> **Available (phases 1–4)** are implemented and tested, **In progress** is being built; everything marked **Planned** is described in the specification
 > but not implemented yet. The [roadmap](roadmap.html) shows in which phase it is built.
 
 SpecHub organises content as **workspace → project → specs, decisions and plans**. Every project has a short key,
@@ -56,13 +56,12 @@ and all objects get stable, readable IDs that are never reused.
 
 ## Traceability and search {#traceability}
 
-**Available (phase 2)**, tasks and evidence *planned (phase 4)*.
+**Available (phases 2 and 4).**
 
 - Decision ↔ spec or requirement in both directions; a traceability view per requirement.
 - Full-text search across specs, requirements and decisions using PostgreSQL built-in features.
 - External references (system, type, URL, external ID) on specs to prepare later integrations.
-- *Planned (phase 4):* the chain requirement → acceptance criterion → task → evidence, search over tasks and external
-  references on tasks.
+- The chain requirement → acceptance criterion → task → evidence is complete (phase 4).
 
 ## Review, approval and open questions {#review}
 
@@ -75,7 +74,7 @@ and all objects get stable, readable IDs that are never reused.
 - Approval only with no unresolved comments and no open **blocking** questions – and only by humans with the
   Maintainer or Admin role.
 - Open questions with answers, optionally blocking; an answer can be turned into an ADR draft or a spec change
-  proposal with one action. Questions on tasks follow with phase 4.
+  proposal with one action. Questions on tasks are planned.
 
 ## Audit log {#audit}
 
@@ -88,14 +87,24 @@ history per object.
 
 ## Plans, tasks and coverage {#plans}
 
-*Planned for phase 4.*
+**Available (phase 4).**
 
 - A plan belongs to exactly one approved revision: a short implementation approach plus tasks.
 - Tasks with linked requirements and criteria, dependencies, status (`Todo`, `In Progress`, `Blocked`,
-  `In Review`, `Done`), assignee (human or agent), evidence (PR, commit, test run, other) and notes.
+  `In Review`, `Done`), assignee (human or agent), evidence (PR, commit, test run, other) and notes. Dependencies are
+  checked for cycles; “Done” requires evidence.
 - **Stale marking:** when a new revision is approved, SpecHub marks the plan and every task whose requirements changed,
-  and shows what changed.
-- **Coverage view:** which requirements and criteria have no task yet, which are done and backed by evidence?
+  shows what changed and lets you rebase onto the new revision.
+- **Coverage view:** which requirements and criteria are not covered, covered, done or backed by evidence?
+
+## Single-user mode {#single-user}
+
+**In progress.**
+
+- For solo users: whoever works on a project alone can approve their own specs.
+- Open items that would otherwise block an approval can be overridden with a justification; the justification is
+  recorded in the audit log.
+- Agents can never approve or override – not in single-user mode either.
 
 ## Agent access {#agents}
 

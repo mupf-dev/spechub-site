@@ -35,6 +35,9 @@ A revision can only be approved if
 
 If a condition fails, the error carries a stable code and the right next step.
 
+In **single-user mode** (in progress) solo users will be able to approve their own work and override open items with
+a justification that is recorded in the audit log. This never applies to agents.
+
 ## Sign-in
 
 - Humans: generic OIDC with authorization code flow and PKCE (target environment Microsoft Entra ID), server-side

@@ -3,8 +3,8 @@ title: Für Agenten
 summary: Wie KI-Agenten mit SpecHub arbeiten sollen – eigene Identitäten mit Token, Scopes read und propose, REST-API, MCP-Server mit Arbeitsablauf-Werkzeugen und das Kontextpaket. Geplant für Phase 5.
 toc: ja
 ---
-> **Stand:** Dezember 2026. Der Agenten-Zugang ist für **Phase 5** **geplant**; der MCP-Server ist bisher nur ein
-> Platzhalter. Verfügbar ist die REST-API mit OpenAPI für die Funktionen der Phasen 1 bis 3. Diese Seite beschreibt das
+> **Stand:** Dezember 2026. Der Agenten-Zugang ist **Phase 5** und kommt **als Nächstes**; der MCP-Server ist bisher nur ein
+> Platzhalter. Verfügbar ist die REST-API mit OpenAPI für die Funktionen der Phasen 1 bis 4. Diese Seite beschreibt das
 > Konzept aus der Spezifikation.
 
 ## Grundsatz: Agenten schlagen vor, Menschen geben frei {#grundsatz}
@@ -90,7 +90,7 @@ und Agent sehen also genau dieselbe Arbeitsgrundlage.
 
 ## REST-API {#rest}
 
-*Für die Funktionen der Phasen 1 bis 3 verfügbar; vollständiger Umfang geplant für Phase 5.*
+*Für die Funktionen der Phasen 1 bis 4 verfügbar; vollständiger Umfang ist Teil von Phase 5 (als Nächstes).*
 
 - Versioniert unter `/api/v1`, deckt den gesamten Funktionsumfang der Oberfläche ab.
 - OpenAPI-Beschreibung, aus dem Code erzeugt, unter einer festen URL.

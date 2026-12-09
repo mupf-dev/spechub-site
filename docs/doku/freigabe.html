@@ -47,6 +47,7 @@
 <p>Eine Revision lässt sich nur freigeben, wenn</p>
 <ul><li>der Akteur ein <strong>Mensch</strong> mit Rolle Maintainer oder Admin ist,</li><li><strong>kein Kommentar</strong> offen ist und <strong>keine blockierende Frage</strong>,</li><li>die Projektregel erfüllt ist (Standard: eine Freigabe, nicht durch den Autor),</li><li>der Entwurf auf der <strong>neuesten freigegebenen Revision</strong> aufbaut.</li></ul>
 <p>Scheitert eine Bedingung, nennt die Fehlermeldung einen stabilen Code und den richtigen nächsten Schritt.</p>
+<p>Im <strong>Einzelmodus</strong> (in Arbeit) sollen Alleinnutzer selbst freigeben und offene Punkte mit Begründung übersteuern können; die Begründung landet im Audit-Log. Für Agenten gilt das nie.</p>
 <h2 id="anmeldung">Anmeldung<a class="anchor" href="#anmeldung" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <ul><li>Menschen: generisches OIDC mit Authorization Code Flow und PKCE (Zielumgebung Microsoft Entra ID), Sitzungen serverseitig mit Leerlauf- und Höchstdauer.</li><li>Ein Entwicklungs-Login lässt sich per Umgebungsvariable einschalten; in Produktionskonfiguration verweigert der Server den Start.</li><li>Agenten: Token werden nur als Hash gespeichert, haben ein Pflicht-Ablaufdatum (höchstens 365 Tage) und sind einzeln widerrufbar.</li></ul>
 <h2 id="audit-log">Audit-Log<a class="anchor" href="#audit-log" aria-label="Link zu diesem Abschnitt">#</a></h2>
