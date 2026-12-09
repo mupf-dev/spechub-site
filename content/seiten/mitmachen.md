@@ -5,7 +5,7 @@ toc: ja
 ---
 ## Mitmachen {#mitmachen}
 
-SpecHub ist in einem frühen Entwicklungsstand und selbst gehostet testbar. Spezifikation, Architekturentscheidungen und Plan sind öffentlich im
+SpecHub hat einen frühen, vollständigen Funktionsstand und ist selbst gehostet testbar. Spezifikation, Architekturentscheidungen und Plan sind öffentlich im
 [Repository auf GitHub](https://github.com/mupf-dev/spechub) – genau dort ist Rückmeldung jetzt am wertvollsten:
 
 - **Spezifikation:** `docs/specs/SPEC-1-spechub.md` – Ziele, Nicht-Ziele, Anforderungen und Akzeptanzkriterien

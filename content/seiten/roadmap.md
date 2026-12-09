@@ -1,13 +1,13 @@
 ---
 title: Roadmap
-summary: Stand und Phasen von SpecHub – Phasen 0 bis 5 sind abgeschlossen, Phase 6 ist die nächste, Phase 7 (inklusive Compliance-Katalogen) sind geplant.
+summary: Stand und Phasen von SpecHub – Phasen 0 bis 6 sind abgeschlossen, als Nächstes folgt Phase 7 mit Compliance-Katalogen; später Matrix-Ansicht, OAuth für MCP und Integrationen.
 toc: ja
 ---
 SpecHub entsteht **in Phasen**. Jede Phase soll lauffähig und getestet sein, bevor die nächste beginnt. Das Projekt
 arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen im
 [Repository](https://github.com/mupf-dev/spechub) und werden am Ende als Beispieldaten in SpecHub importiert.
 
-> **Stand:** Dezember 2026. Früher Entwicklungsstand, selbst gehostet testbar (`docker compose up`). Termine werden
+> **Stand:** Dezember 2026. Früher, vollständiger Funktionsstand, selbst gehostet testbar (`docker compose up`). Termine werden
 > bewusst nicht genannt.
 
 ::: html
@@ -18,8 +18,8 @@ arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen
 <li class="done"><span class="n">Phase</span><strong>Review und Audit</strong><span class="status-ok">Abgeschlossen</span><p>Review und Freigabe, offene Fragen, Audit-Log.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Pläne und Tasks</strong><span class="status-ok">Abgeschlossen</span><p>Tasks, Veraltet-Markierung, Abdeckungsansicht.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Agenten-Zugang</strong><span class="status-ok">Abgeschlossen</span><p>Agenten-Identitäten, REST-API mit OpenAPI, MCP-Server, Kontextpaket.</p></li>
-<li class="next"><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-run">Als Nächstes</span><p>Webhooks, Betriebsdoku, Beispieldaten, Härtung.</p></li>
-<li><span class="n">Phase</span><strong>Compliance-Kataloge</strong><span class="status-plan">Geplant</span><p>Unternehmensweite Vorgaben, Statement of Applicability, OSCAL (SPEC-2).</p></li>
+<li class="done"><span class="n">Phase</span><strong>Betrieb und Härtung</strong><span class="status-ok">Abgeschlossen</span><p>Webhooks, Adapter-Schnittstelle, Härtung, Betriebsdoku.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Compliance-Kataloge</strong><span class="status-run">Als Nächstes</span><p>Unternehmensweite Vorgaben, Statement of Applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 :::
 
@@ -100,24 +100,28 @@ Abnahmetest mit allen neun Schritten des Auftrags.
 
 ### Verknüpfungs-Ansichten {#verknuepfungen}
 
-<span class="status-run">In Arbeit</span>
+<span class="status-ok">Abgeschlossen</span>
 
-Bessere Ansichten für die Verknüpfungen zwischen Entscheidungen, Anforderungen und Tasks.
+Chips mit Titel und Status, Vorschaukarten, ein festes Panel „Verknüpfungen“ je Anforderung, ADR und Task, „Betrifft“
+und „Auswirkung“ auf der ADR-Seite, Sprung per Kürzel in der Suche.
 
-## Phase 6 – Webhooks, Betrieb, Beispieldaten, Härtung {#phase-6}
+## Phase 6 – Webhooks, Betrieb, Härtung {#phase-6}
 
-<span class="status-run">Als Nächstes</span>
+<span class="status-ok">Abgeschlossen</span>
 
-Signierte Webhooks mit Wiederholung und Zustellprotokoll, Adapter-Schnittstelle, Betriebsdokumentation (Konfiguration,
-OIDC mit Entra ID, Backup, Rollen), Import der eigenen Spec und ADRs als Beispieldaten, Härtung (Rate Limits,
-Security-Header, Log-Schwärzung, Abhängigkeitsprüfung).
-Der automatisierte Abnahmetest auf einer frischen Installation läuft bereits seit Phase 5.
+Signierte Webhooks (HMAC-SHA256) mit Wiederholung bis 24 Stunden, je Projekt konfigurierbar; Adapter-Schnittstelle
+ohne Adapter; Härtung mit CSP, HSTS, Ratenlimits und Schutz vor Webhook-Aufrufen ins interne Netz;
+Betriebsdokumentation.
+
+Nach Phase 6 laufen 586 automatisierte Tests, dazu 101 Tests der Web-Oberfläche. Der neunstufige Abnahmeablauf des
+Auftrags läuft automatisiert auf einer frischen `docker compose up`-Installation durch, ergänzt um eine Klickprüfung
+der Oberfläche im Browser.
 
 ## Phase 7 – Compliance-Kataloge {#phase-7}
 
-<span class="status-plan">Geplant</span>
+<span class="status-run">Als Nächstes</span>
 
-Beschrieben in der zweiten Spezifikation **SPEC-2**, umgesetzt erst nach der Abnahme von SPEC-1:
+Beschrieben in der zweiten Spezifikation **SPEC-2**:
 
 - Vorgaben auf **Unternehmensebene**, die über Projekte hinweg gelten (Workspace-Ebene, ADR-17).
 - Projekte **abonnieren** Kataloge in einer freigegebenen Fassung und ordnen deren Controls ihren Anforderungen zu
@@ -127,9 +131,17 @@ Beschrieben in der zweiten Spezifikation **SPEC-2**, umgesetzt erst nach der Abn
 - Vorlagen für **EU AI Act**, **BSI Grundschutz++** (CC BY-SA 4.0) und **NIST**. Für **ISO/IEC 27001 und 42001**
   nur ein Gerüst ohne Normtext; den Wortlaut ergänzen Nutzer aus ihrer eigenen lizenzierten Ausgabe (ADR-19).
 
+## Später {#spaeter}
+
+<span class="status-plan">Geplant</span>
+
+- Matrix-Ansicht der Verknüpfungen
+- OAuth für den MCP-Server (bisher Bearer-Token)
+- Integrationen, zum Beispiel mit Azure DevOps, GitHub und Jira, über die Adapter-Schnittstelle
+
 ## Abnahme {#abnahme}
 
-Der folgende Ablauf läuft seit Phase 5 als automatisierter Test gegen eine frische Installation.
+Der folgende Ablauf läuft als automatisierter Test gegen eine frische Installation durch.
 Fertig ist SpecHub, wenn ein neunstufiger Ablauf auf einer frischen Installation per `docker compose up` durchläuft:
 Spec anlegen und ins Review stellen, kommentieren und freigeben (nicht durch den Autor), Plan mit Abdeckungslücke,
 Agent arbeitet per MCP an einer Task, Freigabeversuch des Agenten wird abgelehnt, Mensch nimmt die Entscheidung an,

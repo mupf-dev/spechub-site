@@ -1,10 +1,10 @@
 ---
 title: Features
-summary: What SpecHub does and is meant to do – available are specs with immutable revisions, stable IDs, diff, decisions, traceability, search, review and approval, open questions, plans and tasks with coverage, single-user mode, agent access via REST and MCP with context bundle, Markdown export/import, audit log and OIDC; webhooks and compliance catalogs are planned.
+summary: What SpecHub does and is meant to do – available are specs with immutable revisions, stable IDs, diff, decisions, traceability, search, review and approval, open questions, plans and tasks with coverage, single-user mode, agent access via REST and MCP with context bundle, webhooks, Markdown export/import, audit log and OIDC; compliance catalogs are planned.
 toc: ja
 de: funktionen
 ---
-> **Status:** December 2026 – early development stage, testable self-hosted (`docker compose up`). Sections marked
+> **Status:** December 2026 – early, feature-complete stage, testable self-hosted (`docker compose up`). Sections marked
 > **Available** are implemented and tested, **In progress** is being built; everything marked **Planned** is described in the specification
 > but not implemented yet. The [roadmap](roadmap.html) shows in which phase it is built.
 
@@ -114,7 +114,15 @@ with expiry and individually revocable; complete REST API with bearer tokens and
 tools and the context bundle, also as “copy context for agents” in the UI. There are deliberately no tools for
 approving or accepting. Details on [For agents](agents.html).
 
-**In progress:** better link views between decisions, requirements and tasks.
+## Links at a glance {#links}
+
+**Available.**
+
+- Links appear as chips with title and status, with preview cards.
+- A fixed “Links” panel on every requirement, decision and task.
+- The ADR page shows what a decision **affects** and what **impact** it has.
+- In search, a key such as `REQ-12.3` or `ADR-7` jumps straight to the object.
+- *Later:* a matrix view.
 
 ## Markdown export and import {#markdown}
 
@@ -125,18 +133,20 @@ loss. The format is described on the concept page [Markdown exchange format](doc
 
 ## Integrations and operations {#operations}
 
-*Planned for phase 6.*
+**Available (phase 6).**
 
-- **No** integrations with external systems in the first version. Azure DevOps, GitHub and Jira are meant to follow.
-- Prepared: signed outgoing webhooks for events (spec approved, decision accepted, task status changed) and a clearly
-  separated adapter interface – without half-finished adapters.
-- Runs as containers: `docker compose up` is meant to start app, MCP server and database with sample data.
-  Configuration via environment variables only, health and readiness endpoints, structured JSON logs without spec
-  content or tokens.
+- **Webhooks** per project, signed with HMAC-SHA256, retried for up to 24 hours. Events: spec approved, revision
+  submitted, decision accepted or rejected, task status changed.
+- **Adapter interface** for later integrations. There are explicitly no adapters for Azure DevOps, GitHub or Jira yet;
+  they are planned for later.
+- **Hardening:** content security policy, HSTS, rate limits; webhooks are never delivered into the internal network.
+- **Runs as containers:** `docker compose up` starts app, MCP server and database. Configuration via environment
+  variables only, health and readiness endpoints, structured JSON logs without spec content or tokens. Operations
+  documentation is in the repository.
 
 ## Compliance catalogs {#compliance}
 
-*Planned for phase 7 (SPEC-2), after acceptance of SPEC-1.*
+*Planned – phase 7 (SPEC-2) is next.*
 
 - Requirements at **organisation level** that apply across all projects – for example from regulation or internal
   policies.

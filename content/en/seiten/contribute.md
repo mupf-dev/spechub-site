@@ -6,7 +6,7 @@ de: mitmachen
 ---
 ## Contribute {#contribute}
 
-SpecHub is at an early development stage and testable self-hosted. Specification, architecture decisions and plan are public in the
+SpecHub is at an early, feature-complete stage and testable self-hosted. Specification, architecture decisions and plan are public in the
 [repository on GitHub](https://github.com/mupf-dev/spechub) – and that is where feedback is most valuable right now:
 
 - **Specification:** `docs/specs/SPEC-1-spechub.md` – goals, non-goals, requirements and acceptance criteria

@@ -4,7 +4,7 @@ summary: Wie KI-Agenten mit SpecHub arbeiten – eigene Identitäten mit Token, 
 toc: ja
 ---
 > **Stand:** Dezember 2026. Der Agenten-Zugang ist **verfügbar (Phase 5)**: Agenten-Identitäten, vollständige
-> REST-API, MCP-Server und Kontextpaket. Früher Entwicklungsstand, selbst gehostet testbar.
+> REST-API, MCP-Server und Kontextpaket. Früher, vollständiger Funktionsstand, selbst gehostet testbar.
 
 ## Grundsatz: Agenten schlagen vor, Menschen geben frei {#grundsatz}
 

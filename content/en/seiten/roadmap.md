@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Status and phases of SpecHub – phases 0 to 5 are done, phase 6 is next, phase 7 (including compliance catalogs) are planned.
+summary: Status and phases of SpecHub – phases 0 to 6 are done, phase 7 with compliance catalogs is next; later a matrix view, OAuth for MCP and integrations.
 toc: ja
 de: roadmap
 ---
@@ -8,7 +8,7 @@ SpecHub is built **in phases**. Each phase is meant to run and be tested before 
 works spec-driven itself: specification, decisions and plan live in the
 [repository](https://github.com/mupf-dev/spechub) and will finally be imported into SpecHub as sample data.
 
-> **Status:** December 2026. Early development stage, testable self-hosted (`docker compose up`). No dates are
+> **Status:** December 2026. Early, feature-complete stage, testable self-hosted (`docker compose up`). No dates are
 > given on purpose.
 
 ::: html
@@ -19,8 +19,8 @@ works spec-driven itself: specification, decisions and plan live in the
 <li class="done"><span class="n">Phase</span><strong>Review and audit</strong><span class="status-ok">Done</span><p>Review and approval, open questions, audit log.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Plans and tasks</strong><span class="status-ok">Done</span><p>Tasks, stale marking, coverage view.</p></li>
 <li class="done"><span class="n">Phase</span><strong>Agent access</strong><span class="status-ok">Done</span><p>Agent identities, REST API with OpenAPI, MCP server, context bundle.</p></li>
-<li class="next"><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-run">Next</span><p>Webhooks, operations docs, sample data, hardening.</p></li>
-<li><span class="n">Phase</span><strong>Compliance catalogs</strong><span class="status-plan">Planned</span><p>Organisation-wide requirements, statement of applicability, OSCAL (SPEC-2).</p></li>
+<li class="done"><span class="n">Phase</span><strong>Operations and hardening</strong><span class="status-ok">Done</span><p>Webhooks, adapter interface, hardening, operations docs.</p></li>
+<li class="next"><span class="n">Phase</span><strong>Compliance catalogs</strong><span class="status-run">Next</span><p>Organisation-wide requirements, statement of applicability, OSCAL (SPEC-2).</p></li>
 </ol>
 :::
 
@@ -101,24 +101,28 @@ nine steps of the brief.
 
 ### Link views {#link-views}
 
-<span class="status-run">In progress</span>
+<span class="status-ok">Done</span>
 
-Better views of the links between decisions, requirements and tasks.
+Chips with title and status, preview cards, a fixed “Links” panel per requirement, ADR and task, “affects” and
+“impact” on the ADR page, jump by key in search.
 
-## Phase 6 – webhooks, operations, sample data, hardening {#phase-6}
+## Phase 6 – webhooks, operations, hardening {#phase-6}
 
-<span class="status-run">Next</span>
+<span class="status-ok">Done</span>
 
-Signed webhooks with retry and delivery log, adapter interface, operations documentation (configuration, OIDC with
-Entra ID, backup, roles), import of SpecHub's own spec and ADRs as sample data, hardening (rate limits, security
-headers, log redaction, dependency audit).
-The automated acceptance test on a fresh installation already runs since phase 5.
+Signed webhooks (HMAC-SHA256) with retries for up to 24 hours, configurable per project; adapter interface without
+adapters; hardening with CSP, HSTS, rate limits and protection against webhook calls into the internal network;
+operations documentation.
+
+After phase 6, 586 automated tests run, plus 101 web UI tests. The nine-step acceptance flow of the brief runs
+automatically on a fresh `docker compose up` installation, complemented by a click-through check of the UI in a
+browser.
 
 ## Phase 7 – compliance catalogs {#phase-7}
 
-<span class="status-plan">Planned</span>
+<span class="status-run">Next</span>
 
-Described in the second specification **SPEC-2**, to be built only after acceptance of SPEC-1:
+Described in the second specification **SPEC-2**:
 
 - Requirements at **organisation level** that apply across projects (workspace level, ADR-17).
 - Projects **subscribe** to catalogs in an approved edition and map their controls to their requirements
@@ -128,9 +132,17 @@ Described in the second specification **SPEC-2**, to be built only after accepta
 - Templates for the **EU AI Act**, **BSI Grundschutz++** (CC BY-SA 4.0) and **NIST**. For **ISO/IEC 27001 and
   42001** only a skeleton without normative text; users add the wording from their own licensed copy (ADR-19).
 
+## Later {#later}
+
+<span class="status-plan">Planned</span>
+
+- Matrix view of links
+- OAuth for the MCP server (bearer tokens so far)
+- Integrations, for example with Azure DevOps, GitHub and Jira, via the adapter interface
+
 ## Acceptance {#acceptance}
 
-The following flow runs as an automated test against a fresh installation since phase 5.
+The following flow runs as an automated test against a fresh installation.
 SpecHub is done when a nine-step flow runs on a fresh installation with `docker compose up`: create a spec and submit
 it for review, comment and approve (not by the author), a plan with a coverage gap, an agent works on a task via MCP,
 the agent's approval attempt is refused, a human accepts the decision, a new revision marks the affected task stale,

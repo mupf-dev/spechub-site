@@ -5,7 +5,7 @@ toc: ja
 de: agenten
 ---
 > **Status:** December 2026. Agent access is **available (phase 5)**: agent identities, the complete REST API,
-> the MCP server and the context bundle. Early development stage, testable self-hosted.
+> the MCP server and the context bundle. Early, feature-complete stage, testable self-hosted.
 
 ## Principle: agents propose, humans approve {#principle}
 

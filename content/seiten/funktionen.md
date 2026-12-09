@@ -1,9 +1,9 @@
 ---
 title: Funktionen
-summary: Was SpecHub kann und können soll – verfügbar sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Entscheidungen, Rückverfolgung, Suche, Review und Freigabe, offene Fragen, Pläne und Tasks mit Abdeckung, Einzelmodus, Agenten-Zugang per REST und MCP mit Kontextpaket, Markdown-Export/-Import, Audit-Log und OIDC; Webhooks und Compliance-Kataloge sind geplant.
+summary: Was SpecHub kann und können soll – verfügbar sind Specs mit unveränderlichen Revisionen, stabile IDs, Diff, Entscheidungen, Rückverfolgung, Suche, Review und Freigabe, offene Fragen, Pläne und Tasks mit Abdeckung, Einzelmodus, Agenten-Zugang per REST und MCP mit Kontextpaket, Webhooks, Markdown-Export/-Import, Audit-Log und OIDC; Compliance-Kataloge sind geplant.
 toc: ja
 ---
-> **Stand:** Dezember 2026 – früher Entwicklungsstand, selbst gehostet testbar (`docker compose up`).
+> **Stand:** Dezember 2026 – früher, vollständiger Funktionsstand, selbst gehostet testbar (`docker compose up`).
 > Abschnitte mit **Verfügbar** sind umgesetzt und getestet, **In Arbeit** wird gerade gebaut; alles mit **Geplant** ist in der Spezifikation
 > beschrieben, aber noch nicht umgesetzt. In welcher Phase es entsteht, zeigt die [Roadmap](roadmap.html).
 
@@ -116,7 +116,15 @@ gespeichert, mit Ablaufdatum und einzeln widerrufbar; vollständige REST-API mit
 mit 15 Werkzeugen und das Kontextpaket, auch als „Kontext für Agenten kopieren“ in der Oberfläche. Werkzeuge zum
 Freigeben oder Annehmen gibt es bewusst nicht. Ausführlich auf der Seite [Für Agenten](agenten.html).
 
-**In Arbeit:** bessere Verknüpfungs-Ansichten zwischen Entscheidungen, Anforderungen und Tasks.
+## Verknüpfungen im Blick {#verknuepfungen}
+
+**Verfügbar.**
+
+- Verknüpfungen erscheinen als Chips mit Titel und Status, mit Vorschaukarten.
+- Ein festes Panel „Verknüpfungen“ an jeder Anforderung, jeder Entscheidung und jeder Task.
+- Die ADR-Seite zeigt, was eine Entscheidung **betrifft** und welche **Auswirkung** sie hat.
+- In der Suche führt ein Kürzel wie `REQ-12.3` oder `ADR-7` direkt zum Objekt.
+- *Später:* eine Matrix-Ansicht.
 
 ## Markdown-Export und -Import {#markdown}
 
@@ -127,18 +135,20 @@ wieder importieren. Das Format beschreibt die Konzeptseite [Markdown-Austauschfo
 
 ## Integrationen und Betrieb {#betrieb}
 
-*Geplant für Phase 6.*
+**Verfügbar (Phase 6).**
 
-- In der ersten Version **keine** Anbindung an Fremdsysteme. Azure DevOps, GitHub und Jira sollen später folgen.
-- Vorbereitet werden signierte ausgehende Webhooks für Ereignisse (Spec freigegeben, Entscheidung angenommen,
-  Task-Status geändert) und eine klar abgegrenzte Adapter-Schnittstelle – ohne halbfertige Adapter.
-- Betrieb als Container: `docker compose up` soll App, MCP-Server und Datenbank mit Beispieldaten starten.
-  Konfiguration nur über Umgebungsvariablen, Health- und Readiness-Endpunkte, strukturierte JSON-Logs ohne
-  Spec-Inhalte und ohne Token.
+- **Webhooks** je Projekt, signiert mit HMAC-SHA256, mit Wiederholung bis zu 24 Stunden. Ereignisse: Spec
+  freigegeben, Revision eingereicht, Entscheidung angenommen oder abgelehnt, Task-Status geändert.
+- **Adapter-Schnittstelle** für spätere Integrationen. Adapter für Azure DevOps, GitHub oder Jira gibt es
+  ausdrücklich noch nicht; sie sind für später geplant.
+- **Härtung:** Content Security Policy, HSTS, Ratenlimits; Webhooks werden nicht ins interne Netz zugestellt.
+- **Betrieb als Container:** `docker compose up` startet App, MCP-Server und Datenbank. Konfiguration nur über
+  Umgebungsvariablen, Health- und Readiness-Endpunkte, strukturierte JSON-Logs ohne Spec-Inhalte und ohne Token.
+  Eine Betriebsdokumentation liegt im Repository.
 
 ## Compliance-Kataloge {#compliance}
 
-*Geplant für Phase 7 (SPEC-2), nach der Abnahme von SPEC-1.*
+*Geplant – Phase 7 (SPEC-2) ist als Nächstes an der Reihe.*
 
 - Vorgaben auf **Unternehmensebene**, die über alle Projekte hinweg gelten – zum Beispiel aus Regulierung oder
   internen Richtlinien.
