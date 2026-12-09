@@ -60,7 +60,8 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 
 - Entscheidung ↔ Spec bzw. Anforderung in beide Richtungen; je Anforderung eine Rückverfolgungsansicht.
 - Volltextsuche über Specs, Anforderungen und Entscheidungen mit PostgreSQL-Bordmitteln.
-- Externe Verweise (System, Typ, URL, externe ID) an Specs als Vorbereitung für spätere Integrationen.
+- Externe Verweise (System, Typ, URL, externe ID) an Specs (Phase 2) und Tasks (Phase 4) als Vorbereitung für
+  spätere Integrationen.
 - Die Kette Anforderung → Akzeptanzkriterium → Task → Nachweis ist vollständig (Phase 4).
 
 ## Review, Freigabe und offene Fragen {#review}
@@ -75,12 +76,12 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
 - Freigabe nur ohne offene Kommentare und ohne offene **blockierende** Fragen – und nur durch Menschen mit der Rolle
   Maintainer oder Admin.
 - Offene Fragen mit Antwort, optional blockierend; aus einer Antwort entsteht mit einer Aktion ein ADR-Entwurf oder
-  ein Spec-Änderungsvorschlag. Fragen zu Tasks sind geplant.
+  ein Spec-Änderungsvorschlag. Fragen zu Tasks: **Verfügbar (Phase 4).**
 
 ## Audit-Log {#audit}
 
 **Verfügbar (Phase 1–3):** Protokollierung mit Hash-Kette, Audit-Ansicht mit Filtern, Export, Prüfung der Hash-Kette
-und Historie je Objekt.
+und Historie je Objekt – seit Phase 4 auch für Pläne und Tasks.
 
 - Unveränderliches Protokoll aller schreibenden Vorgänge: wer (Mensch oder Agent, bei Agenten welches Token), was,
   wann, vorher und nachher.

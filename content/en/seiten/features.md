@@ -60,7 +60,8 @@ and all objects get stable, readable IDs that are never reused.
 
 - Decision ↔ spec or requirement in both directions; a traceability view per requirement.
 - Full-text search across specs, requirements and decisions using PostgreSQL built-in features.
-- External references (system, type, URL, external ID) on specs to prepare later integrations.
+- External references (system, type, URL, external ID) on specs (phase 2) and tasks (phase 4) to prepare later
+  integrations.
 - The chain requirement → acceptance criterion → task → evidence is complete (phase 4).
 
 ## Review, approval and open questions {#review}
@@ -74,12 +75,12 @@ and all objects get stable, readable IDs that are never reused.
 - Approval only with no unresolved comments and no open **blocking** questions – and only by humans with the
   Maintainer or Admin role.
 - Open questions with answers, optionally blocking; an answer can be turned into an ADR draft or a spec change
-  proposal with one action. Questions on tasks are planned.
+  proposal with one action. Questions on tasks: **Available (phase 4).**
 
 ## Audit log {#audit}
 
 **Available (phases 1–3):** recording with hash chain, audit view with filters, export, hash-chain verification and
-history per object.
+history per object – since phase 4 also for plans and tasks.
 
 - Immutable record of every write: who (human or agent, for agents which token), what, when, before and after.
 - Viewable per object in the UI, filterable per project and exportable as CSV or JSON.

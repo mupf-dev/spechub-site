@@ -76,7 +76,7 @@ Nach Phase 3 laufen 380 automatisierte Tests gegen eine echte PostgreSQL-Datenba
 
 Pläne an freigegebenen Revisionen, Tasks mit Verknüpfungen, Abhängigkeiten (mit Zyklusprüfung), Bearbeitern und
 Nachweisen („Erledigt“ nur mit Nachweis); Veraltet-Markierung bei neuer Freigabe samt Anzeige der Änderung und
-Umstellen auf die neue Revision; Abdeckungsansicht. Damit ist die Kette Anforderung → Task → Nachweis vollständig.
+Umstellen auf die neue Revision; Abdeckungsansicht; Fragen und externe Verweise an Tasks; Historie für Pläne und Tasks. Damit ist die Kette Anforderung → Task → Nachweis vollständig.
 
 Nach Phase 4 laufen 478 automatisierte Tests gegen eine echte PostgreSQL-Datenbank, dazu 67 Tests der Web-Oberfläche.
 

@@ -77,7 +77,7 @@ After phase 3, 380 automated tests run against a real PostgreSQL database, plus 
 
 Plans bound to approved revisions, tasks with links, dependencies (with cycle check), assignees and evidence (“done”
 only with evidence); stale marking on a new approval, showing the change and rebasing onto the new revision; coverage
-view. This completes the chain requirement → task → evidence.
+view; questions and external references on tasks; history for plans and tasks. This completes the chain requirement → task → evidence.
 
 After phase 4, 478 automated tests run against a real PostgreSQL database, plus 67 web UI tests.
 
