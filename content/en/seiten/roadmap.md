@@ -30,7 +30,7 @@ works spec-driven itself: specification, decisions and plan live in the
 
 - The specification **SPEC-1** derives goals, non-goals, 27 requirements with acceptance criteria and constraints from
   the product brief – in the same Markdown format SpecHub will later export.
-- **16 architecture decisions** (ADR-1 to ADR-16; now 19) record open technical questions and assumptions; an overview is on
+- **16 architecture decisions** (ADR-1 to ADR-16; now 20) record open technical questions and assumptions; an overview is on
   [Architecture decisions](docs/architecture.html).
 - The **plan** assigns tasks to each phase, each referencing requirement IDs.
 
@@ -85,7 +85,7 @@ After phase 4, 478 automated tests run against a real PostgreSQL database, plus 
 
 <span class="status-ok">Done</span>
 
-Solo users approve their own specs; open items can be overridden with a justification that is recorded in the audit
+Solo users approve their own specs (ADR-20); open items can be overridden with a justification that is recorded in the audit
 log. Agents never can.
 
 ## Phase 5 – agents, REST API, OpenAPI, MCP, context bundle {#phase-5}

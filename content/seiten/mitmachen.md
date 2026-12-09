@@ -9,7 +9,7 @@ SpecHub hat einen frühen, vollständigen Funktionsstand und ist selbst gehostet
 [Repository auf GitHub](https://github.com/mupf-dev/spechub) – genau dort ist Rückmeldung jetzt am wertvollsten:
 
 - **Spezifikation:** `docs/specs/SPEC-1-spechub.md` – Ziele, Nicht-Ziele, Anforderungen und Akzeptanzkriterien
-- **Entscheidungen:** `docs/decisions/` – ADR-1 bis ADR-19, die meisten noch im Status `Proposed`
+- **Entscheidungen:** `docs/decisions/` – ADR-1 bis ADR-20, die meisten noch im Status `Proposed`
 - **Plan:** `docs/plan.md` – Phasen und Tasks mit Bezug zu den Anforderungen
 
 Fragen, Einwände und Vorschläge gern als Issue im Repository. Code, Kommentare, Commits und technische Dokumentation

@@ -52,7 +52,7 @@
 </ol>
 <h2 id="phase-0">Phase 0 – Spezifikation, Entscheidungen, Plan<a class="anchor" href="#phase-0" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <p>&lt;span class="status-ok"&gt;Abgeschlossen&lt;/span&gt;</p>
-<ul><li>Die Spezifikation <strong>SPEC-1</strong> leitet Ziele, Nicht-Ziele, 27 Anforderungen mit Akzeptanzkriterien und Randbedingungen aus dem Produktauftrag ab – im selben Markdown-Format, das SpecHub später exportiert.</li><li><strong>16 Architekturentscheidungen</strong> (ADR-1 bis ADR-16; inzwischen 19) halten offene Technikfragen und Annahmen fest; eine Übersicht steht unter <a href="doku/architektur.html">Architekturentscheidungen</a>.</li><li>Der <strong>Plan</strong> ordnet jeder Phase Tasks zu, die auf Anforderungs-IDs verweisen.</li></ul>
+<ul><li>Die Spezifikation <strong>SPEC-1</strong> leitet Ziele, Nicht-Ziele, 27 Anforderungen mit Akzeptanzkriterien und Randbedingungen aus dem Produktauftrag ab – im selben Markdown-Format, das SpecHub später exportiert.</li><li><strong>16 Architekturentscheidungen</strong> (ADR-1 bis ADR-16; inzwischen 20) halten offene Technikfragen und Annahmen fest; eine Übersicht steht unter <a href="doku/architektur.html">Architekturentscheidungen</a>.</li><li>Der <strong>Plan</strong> ordnet jeder Phase Tasks zu, die auf Anforderungs-IDs verweisen.</li></ul>
 <h2 id="phase-1">Phase 1 – Grundgerüst, Datenmodell, Anmeldung, Specs<a class="anchor" href="#phase-1" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <p>&lt;span class="status-ok"&gt;Abgeschlossen&lt;/span&gt;</p>
 <p>Alle Tasks der Phase sind erledigt, 173 automatisierte Tests laufen gegen eine echte PostgreSQL-Datenbank. <code>docker compose up</code> startet die Anwendung mit Datenbank. Umgesetzt:</p>
@@ -71,7 +71,7 @@
 <p>Nach Phase 4 laufen 478 automatisierte Tests gegen eine echte PostgreSQL-Datenbank, dazu 67 Tests der Web-Oberfläche.</p>
 <h3 id="einzelmodus">Einzelmodus<a class="anchor" href="#einzelmodus" aria-label="Link zu diesem Abschnitt">#</a></h3>
 <p>&lt;span class="status-ok"&gt;Abgeschlossen&lt;/span&gt;</p>
-<p>Alleinnutzer geben ihre Specs selbst frei; offene Punkte lassen sich mit Begründung übersteuern, die im Audit-Log steht. Agenten können das nie.</p>
+<p>Alleinnutzer geben ihre Specs selbst frei (ADR-20); offene Punkte lassen sich mit Begründung übersteuern, die im Audit-Log steht. Agenten können das nie.</p>
 <h2 id="phase-5">Phase 5 – Agenten, REST-API, OpenAPI, MCP, Kontextpaket<a class="anchor" href="#phase-5" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <p>&lt;span class="status-ok"&gt;Abgeschlossen&lt;/span&gt;</p>
 <p>Agenten-Identitäten mit Token und Scopes, vollständige REST-API mit OpenAPI, MCP-Server mit allen Werkzeugen und hilfreichen Fehlermeldungen (15 Werkzeuge, bewusst keines zum Freigeben), das Kontextpaket in Service, REST, MCP und Oberfläche. Details: <a href="agenten.html">Für Agenten</a>.</p>

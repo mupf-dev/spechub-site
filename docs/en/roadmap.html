@@ -52,7 +52,7 @@
 </ol>
 <h2 id="phase-0">Phase 0 – specification, decisions, plan<a class="anchor" href="#phase-0" aria-label="Link to this section">#</a></h2>
 <p>&lt;span class="status-ok"&gt;Done&lt;/span&gt;</p>
-<ul><li>The specification <strong>SPEC-1</strong> derives goals, non-goals, 27 requirements with acceptance criteria and constraints from the product brief – in the same Markdown format SpecHub will later export.</li><li><strong>16 architecture decisions</strong> (ADR-1 to ADR-16; now 19) record open technical questions and assumptions; an overview is on <a href="docs/architecture.html">Architecture decisions</a>.</li><li>The <strong>plan</strong> assigns tasks to each phase, each referencing requirement IDs.</li></ul>
+<ul><li>The specification <strong>SPEC-1</strong> derives goals, non-goals, 27 requirements with acceptance criteria and constraints from the product brief – in the same Markdown format SpecHub will later export.</li><li><strong>16 architecture decisions</strong> (ADR-1 to ADR-16; now 20) record open technical questions and assumptions; an overview is on <a href="docs/architecture.html">Architecture decisions</a>.</li><li>The <strong>plan</strong> assigns tasks to each phase, each referencing requirement IDs.</li></ul>
 <h2 id="phase-1">Phase 1 – skeleton, data model, sign-in, specs<a class="anchor" href="#phase-1" aria-label="Link to this section">#</a></h2>
 <p>&lt;span class="status-ok"&gt;Done&lt;/span&gt;</p>
 <p>All tasks of the phase are done; 173 automated tests run against a real PostgreSQL database. <code>docker compose up</code> starts the application with its database. Implemented:</p>
@@ -71,7 +71,7 @@
 <p>After phase 4, 478 automated tests run against a real PostgreSQL database, plus 67 web UI tests.</p>
 <h3 id="single-user">Single-user mode<a class="anchor" href="#single-user" aria-label="Link to this section">#</a></h3>
 <p>&lt;span class="status-ok"&gt;Done&lt;/span&gt;</p>
-<p>Solo users approve their own specs; open items can be overridden with a justification that is recorded in the audit log. Agents never can.</p>
+<p>Solo users approve their own specs (ADR-20); open items can be overridden with a justification that is recorded in the audit log. Agents never can.</p>
 <h2 id="phase-5">Phase 5 – agents, REST API, OpenAPI, MCP, context bundle<a class="anchor" href="#phase-5" aria-label="Link to this section">#</a></h2>
 <p>&lt;span class="status-ok"&gt;Done&lt;/span&gt;</p>
 <p>Agent identities with tokens and scopes, a complete REST API with OpenAPI, the MCP server with all tools and helpful error messages (15 tools, deliberately none for approving), and the context bundle in service, REST, MCP and UI. Details: <a href="agents.html">For agents</a>.</p>

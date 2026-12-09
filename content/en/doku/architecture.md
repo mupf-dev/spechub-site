@@ -1,9 +1,9 @@
 ---
 title: Architecture decisions
-summary: Overview of SpecHub's 19 ADRs – stack, data storage, sign-in, revisions, permissions, audit, MCP, integrations, API conventions and compliance catalogs.
+summary: Overview of SpecHub's 20 ADRs – stack, data storage, sign-in, revisions, permissions, audit, MCP, integrations, API conventions, compliance catalogs and single-user mode.
 group: technik
 order: 10
-quelle: ADR-1 to ADR-19
+quelle: ADR-1 to ADR-20
 de: architektur
 ---
 > Most decisions are still `Proposed`: reasoned assumptions that will be confirmed before or during implementation.
@@ -38,6 +38,7 @@ separate entry point. One container image, two commands; PostgreSQL is the only 
 | 17 | Compliance catalogs | catalogs at workspace level; projects subscribe to an approved edition and map controls to their requirements; new compliance manager role | Proposed |
 | 18 | Catalog exchange | OSCAL JSON for importing and exporting catalogs and applicability, plus Markdown for reviews | Proposed |
 | 19 | Licensing of catalog content | only redistributable content (EU AI Act, BSI Grundschutz++ under CC BY-SA 4.0, NIST) with attribution; for ISO/IEC 27001 and 42001 skeletons only, without normative text | Proposed |
+| 20 | Single-user mode | project setting team or solo (admins only, audited); in solo mode the author may approve, unresolved comments and blocking questions become warnings that need a justified override; justification in the audit log; agents never approve | Proposed |
 
 ## Constraints
 

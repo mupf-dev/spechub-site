@@ -29,7 +29,7 @@ arbeitet dabei selbst spec-driven: Spezifikation, Entscheidungen und Plan liegen
 
 - Die Spezifikation **SPEC-1** leitet Ziele, Nicht-Ziele, 27 Anforderungen mit Akzeptanzkriterien und
   Randbedingungen aus dem Produktauftrag ab – im selben Markdown-Format, das SpecHub später exportiert.
-- **16 Architekturentscheidungen** (ADR-1 bis ADR-16; inzwischen 19) halten offene Technikfragen und Annahmen fest; eine Übersicht
+- **16 Architekturentscheidungen** (ADR-1 bis ADR-16; inzwischen 20) halten offene Technikfragen und Annahmen fest; eine Übersicht
   steht unter [Architekturentscheidungen](doku/architektur.html).
 - Der **Plan** ordnet jeder Phase Tasks zu, die auf Anforderungs-IDs verweisen.
 
@@ -84,7 +84,7 @@ Nach Phase 4 laufen 478 automatisierte Tests gegen eine echte PostgreSQL-Datenba
 
 <span class="status-ok">Abgeschlossen</span>
 
-Alleinnutzer geben ihre Specs selbst frei; offene Punkte lassen sich mit Begründung übersteuern, die im Audit-Log
+Alleinnutzer geben ihre Specs selbst frei (ADR-20); offene Punkte lassen sich mit Begründung übersteuern, die im Audit-Log
 steht. Agenten können das nie.
 
 ## Phase 5 – Agenten, REST-API, OpenAPI, MCP, Kontextpaket {#phase-5}

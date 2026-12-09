@@ -1,9 +1,9 @@
 ---
 title: Architekturentscheidungen
-summary: Übersicht über die 19 ADRs von SpecHub – Technik-Stack, Datenhaltung, Anmeldung, Revisionen, Rechte, Audit, MCP, Integrationen, API-Konventionen und Compliance-Kataloge.
+summary: Übersicht über die 20 ADRs von SpecHub – Technik-Stack, Datenhaltung, Anmeldung, Revisionen, Rechte, Audit, MCP, Integrationen, API-Konventionen, Compliance-Kataloge und Einzelmodus.
 group: technik
 order: 10
-quelle: ADR-1 bis ADR-19
+quelle: ADR-1 bis ADR-20
 ---
 > Die meisten Entscheidungen stehen noch im Status `Proposed`: Es sind begründete Annahmen, die vor bzw. während der
 > Umsetzung bestätigt werden. Volltexte: `docs/decisions/` im [Repository](https://github.com/mupf-dev/spechub).
@@ -37,6 +37,7 @@ eigener Einstiegspunkt auf. Ein Container-Image, zwei Befehle; PostgreSQL ist di
 | 17 | Compliance-Kataloge | Kataloge auf Workspace-Ebene, Projekte abonnieren eine freigegebene Fassung und ordnen Controls ihren Anforderungen zu; neue Rolle Compliance-Manager | Proposed |
 | 18 | Katalog-Austausch | OSCAL-JSON für Import und Export von Katalogen und Anwendbarkeit, dazu Markdown für Reviews | Proposed |
 | 19 | Lizenzen der Kataloginhalte | nur weitergebbare Inhalte (EU AI Act, BSI Grundschutz++ unter CC BY-SA 4.0, NIST) mit Quellenangabe; für ISO/IEC 27001 und 42001 nur Gerüste ohne Normtext | Proposed |
+| 20 | Einzelmodus | Projekteinstellung Team oder Einzel (nur Admins, protokolliert); im Einzelmodus darf der Autor freigeben, offene Kommentare und blockierende Fragen werden zu Warnungen, die eine begründete Übersteuerung brauchen; Begründung im Audit-Log; Agenten geben nie frei | Proposed |
 
 ## Randbedingungen
 
