@@ -11,6 +11,28 @@ de: funktionen
 SpecHub organises content as **workspace → project → specs, decisions and plans**. Every project has a short key,
 and all objects get stable, readable IDs that are never reused.
 
+<div class="shot-grid">
+    <figure class="shot">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/projekt-dunkel.webp" width="1200" height="750">
+        <img src="../assets/img/ui/projekt-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Project overview with fictional sample data: 2 specs, 28 decisions, 1 plan with one stale task, 1 open question, below the spec list with status.">
+      </picture>
+      <figcaption>Project overview with key figures and spec list.</figcaption>
+    </figure>
+    <figure class="shot">
+      <picture>
+        <img src="../assets/img/ui/plan-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Plan PLAN-1 with fictional sample data: notice that the plan is based on revision 1 and TASK-5 is stale, below tasks in columns open, in progress, blocked, in review and done with linked requirements.">
+      </picture>
+      <figcaption>Plan with a stale task after a new spec revision.</figcaption>
+    </figure>
+    <figure class="shot">
+      <picture>
+        <img src="../assets/img/ui/diff-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Comparison of SPEC-1 revision 1 and 2: REQ-1.12 changed, old and new text side by side.">
+      </picture>
+      <figcaption>Comparison of two revisions at requirement level.</figcaption>
+    </figure>
+</div>
+
 ## Projects, roles and sign-in {#projects}
 
 **Available (phase 1).**

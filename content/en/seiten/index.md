@@ -65,6 +65,23 @@ de: index
   </ul>
 </div>
 
+<section class="section" aria-labelledby="ui">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The interface</p>
+      <h2 id="ui">Every requirement shows who implements it and what proves it.</h2>
+      <p>Spec, coverage, decisions, plan and open questions at a glance; clicking a requirement shows its criteria, tasks and evidence.</p>
+    </div>
+    <figure class="shot">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/spec-dunkel.webp" width="1200" height="750">
+        <img src="../assets/img/ui/spec-hell.webp" width="1200" height="750" decoding="async" alt="Spec view in SpecHub with fictional sample data: SPEC-1 approved in revision 2, revision 3 in review, coverage 86 percent of 29 requirements, 22 decisions, PLAN-1 marked stale, on the right the links of REQ-1.11 to acceptance criteria and a task.">
+      </picture>
+      <figcaption>Spec view – real interface (German UI, English available), fictional sample data. Light or dark follows your system setting.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="problem">
   <div class="wrap">
     <div class="section-head">

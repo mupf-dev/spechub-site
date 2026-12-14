@@ -64,6 +64,23 @@ hero: ja
   </ul>
 </div>
 
+<section class="section" aria-labelledby="oberflaeche">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Die Oberfläche</p>
+      <h2 id="oberflaeche">Jede Anforderung zeigt, wer sie umsetzt und womit sie belegt ist.</h2>
+      <p>Spec, Abdeckung, Entscheidungen, Plan und offene Fragen auf einen Blick; ein Klick auf eine Anforderung zeigt Kriterien, Aufgaben und Nachweise.</p>
+    </div>
+    <figure class="shot">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/img/ui/spec-dunkel.webp" width="1200" height="750">
+        <img src="assets/img/ui/spec-hell.webp" width="1200" height="750" decoding="async" alt="Spec-Ansicht in SpecHub mit fiktiven Beispieldaten: SPEC-1 in Revision 2 freigegeben, Revision 3 in Prüfung, Abdeckung 86 Prozent von 29 Anforderungen, 22 Entscheidungen, PLAN-1 als veraltet markiert, rechts die Verknüpfungen von REQ-1.11 mit Akzeptanzkriterien und Aufgabe.">
+      </picture>
+      <figcaption>Spec-Ansicht – echte Oberfläche, fiktive Beispieldaten. Heller oder dunkler Modus folgt der Systemeinstellung.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="problem">
   <div class="wrap">
     <div class="section-head">

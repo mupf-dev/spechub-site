@@ -10,6 +10,28 @@ toc: ja
 SpecHub ordnet Inhalte als **Workspace → Projekt → Specs, Entscheidungen und Pläne**. Jedes Projekt hat einen
 kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederverwendet werden.
 
+<div class="shot-grid">
+    <figure class="shot">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/img/ui/projekt-dunkel.webp" width="1200" height="750">
+        <img src="assets/img/ui/projekt-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Projektübersicht mit fiktiven Beispieldaten: 2 Specs, 28 Entscheidungen, 1 Plan mit einer veralteten Aufgabe, 1 offene Frage, darunter die Spec-Liste mit Status.">
+      </picture>
+      <figcaption>Projektübersicht mit Kennzahlen und Spec-Liste.</figcaption>
+    </figure>
+    <figure class="shot">
+      <picture>
+        <img src="assets/img/ui/plan-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Plan PLAN-1 mit fiktiven Beispieldaten: Hinweis, dass der Plan auf Revision 1 beruht und TASK-5 veraltet ist, darunter Aufgaben in Spalten Offen, In Arbeit, Blockiert, In Prüfung und Erledigt mit verknüpften Anforderungen.">
+      </picture>
+      <figcaption>Plan mit veralteter Aufgabe nach einer neuen Spec-Revision.</figcaption>
+    </figure>
+    <figure class="shot">
+      <picture>
+        <img src="assets/img/ui/diff-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Vergleich von SPEC-1 Revision 1 und 2: REQ-1.12 geändert, alter und neuer Text nebeneinander.">
+      </picture>
+      <figcaption>Vergleich zweier Revisionen auf Ebene der Anforderungen.</figcaption>
+    </figure>
+</div>
+
 ## Projekte, Rollen und Anmeldung {#projekte}
 
 **Verfügbar (Phase 1).**
