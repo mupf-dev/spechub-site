@@ -41,7 +41,27 @@
 <main id="inhalt" tabindex="-1">
 <header class="page-head"><div class="wrap"><p class="eyebrow">Spec-Driven Development</p><h1>Features</h1><p class="lead">What SpecHub does and is meant to do – available are specs with immutable revisions, stable IDs, diff, decisions, traceability, search, review and approval, open questions, plans and tasks with coverage, single-user mode, agent access via REST and MCP with context bundle, webhooks, Markdown export/import, audit log and OIDC; compliance catalogs are planned.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#projects">Projects, roles and sign-in</a></li><li><a href="#specs">Specs with immutable revisions</a></li><li><a href="#requirements">Requirements and acceptance criteria</a></li><li><a href="#decisions">Decisions (ADRs)</a></li><li><a href="#traceability">Traceability and search</a></li><li><a href="#review">Review, approval and open questions</a></li><li><a href="#audit">Audit log</a></li><li><a href="#plans">Plans, tasks and coverage</a></li><li><a href="#single-user">Single-user mode</a></li><li><a href="#agents">Agent access</a></li><li><a href="#links">Links at a glance</a></li><li><a href="#markdown">Markdown export and import</a></li><li><a href="#operations">Integrations and operations</a></li><li><a href="#compliance">Compliance catalogs</a></li><li><a href="#non-goals">Deliberately out of scope</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p><strong>Status:</strong> December 2026 – early, feature-complete stage, testable self-hosted (<code>docker compose up</code>). Sections marked <strong>Available</strong> are implemented and tested, <strong>In progress</strong> is being built; everything marked <strong>Planned</strong> is described in the specification but not implemented yet. The <a href="roadmap.html">roadmap</a> shows in which phase it is built.</p></blockquote>
 <p>SpecHub organises content as <strong>workspace → project → specs, decisions and plans</strong>. Every project has a short key, and all objects get stable, readable IDs that are never reused.</p>
-<p>&lt;div class="shot-grid"&gt; &lt;figure class="shot"&gt; &lt;picture&gt; &lt;source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/projekt-dunkel.webp" width="1200" height="750"&gt; &lt;img src="../assets/img/ui/projekt-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Project overview with fictional sample data: 2 specs, 28 decisions, 1 plan with one stale task, 1 open question, below the spec list with status."&gt; &lt;/picture&gt; &lt;figcaption&gt;Project overview with key figures and spec list.&lt;/figcaption&gt; &lt;/figure&gt; &lt;figure class="shot"&gt; &lt;picture&gt; &lt;img src="../assets/img/ui/plan-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Plan PLAN-1 with fictional sample data: notice that the plan is based on revision 1 and TASK-5 is stale, below tasks in columns open, in progress, blocked, in review and done with linked requirements."&gt; &lt;/picture&gt; &lt;figcaption&gt;Plan with a stale task after a new spec revision.&lt;/figcaption&gt; &lt;/figure&gt; &lt;figure class="shot"&gt; &lt;picture&gt; &lt;img src="../assets/img/ui/diff-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Comparison of SPEC-1 revision 1 and 2: REQ-1.12 changed, old and new text side by side."&gt; &lt;/picture&gt; &lt;figcaption&gt;Comparison of two revisions at requirement level.&lt;/figcaption&gt; &lt;/figure&gt; &lt;/div&gt;</p>
+<div class="shot-grid">
+    <figure class="shot">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/projekt-dunkel.webp" width="1200" height="750">
+        <img src="../assets/img/ui/projekt-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Project overview with fictional sample data: 2 specs, 28 decisions, 1 plan with one stale task, 1 open question, below the spec list with status.">
+      </picture>
+      <figcaption>Project overview with key figures and spec list.</figcaption>
+    </figure>
+    <figure class="shot">
+      <picture>
+        <img src="../assets/img/ui/plan-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Plan PLAN-1 with fictional sample data: notice that the plan is based on revision 1 and TASK-5 is stale, below tasks in columns open, in progress, blocked, in review and done with linked requirements.">
+      </picture>
+      <figcaption>Plan with a stale task after a new spec revision.</figcaption>
+    </figure>
+    <figure class="shot">
+      <picture>
+        <img src="../assets/img/ui/diff-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Comparison of SPEC-1 revision 1 and 2: REQ-1.12 changed, old and new text side by side.">
+      </picture>
+      <figcaption>Comparison of two revisions at requirement level.</figcaption>
+    </figure>
+</div>
 <h2 id="projects">Projects, roles and sign-in<a class="anchor" href="#projects" aria-label="Link to this section">#</a></h2>
 <p><strong>Available (phase 1).</strong></p>
 <ul><li>Projects with a short key, members and roles (Admin, Maintainer, Contributor, Reader).</li><li>OIDC sign-in (target: Microsoft Entra ID). A development login can only be enabled in development; in production configuration the server refuses to start.</li><li>REST API under <code>/api/v1</code> with an OpenAPI description – complete since phase 5, see <a href="agents.html#rest">For agents</a>.</li><li>German web UI, prepared for further languages.</li></ul>

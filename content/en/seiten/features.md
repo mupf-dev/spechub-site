@@ -11,6 +11,7 @@ de: funktionen
 SpecHub organises content as **workspace → project → specs, decisions and plans**. Every project has a short key,
 and all objects get stable, readable IDs that are never reused.
 
+::: html
 <div class="shot-grid">
     <figure class="shot">
       <picture>
@@ -32,6 +33,7 @@ and all objects get stable, readable IDs that are never reused.
       <figcaption>Comparison of two revisions at requirement level.</figcaption>
     </figure>
 </div>
+:::
 
 ## Projects, roles and sign-in {#projects}
 

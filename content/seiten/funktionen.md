@@ -10,6 +10,7 @@ toc: ja
 SpecHub ordnet Inhalte als **Workspace → Projekt → Specs, Entscheidungen und Pläne**. Jedes Projekt hat einen
 kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederverwendet werden.
 
+::: html
 <div class="shot-grid">
     <figure class="shot">
       <picture>
@@ -31,6 +32,7 @@ kurzen Schlüssel, alle Objekte bekommen stabile, lesbare IDs, die nie wiederver
       <figcaption>Vergleich zweier Revisionen auf Ebene der Anforderungen.</figcaption>
     </figure>
 </div>
+:::
 
 ## Projekte, Rollen und Anmeldung {#projekte}
 
